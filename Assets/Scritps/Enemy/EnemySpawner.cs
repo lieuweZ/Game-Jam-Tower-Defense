@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 [Serializable]
 public class WaveSettings
 {
-    public float EnemiesPerSecond = 1f;
+    public int TotalEnemies = 10;
     public float Duration = 10f;
 }
 
@@ -18,11 +18,18 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float _spawnDistance = 12f;
     [SerializeField] private int _initialPoolSize = 20;
     [SerializeField] private int _poolExpansionSize = 5;
+    [SerializeField] private float _delayBetweenWaves = 3f;
+    
+    public event Action<int> OnWaveStarted;
+    public event Action OnEnemyDied;
     
     private int _currentEnemyCount = 0;
     private float _timeSinceLastSpawn = 0f;
     private float _currentWaveTimer = 0f;
     private int _currentWaveIndex = 0;
+    private int _enemiesSpawnedThisWave = 0;
+    private bool _isInDelayBetweenWaves = false;
+    private float _delayTimer = 0f;
     private Camera _mainCamera;
     private Queue<BaseEnemy> _enemyPool = new Queue<BaseEnemy>();
     private List<BaseEnemy> _activeEnemies = new List<BaseEnemy>(5000);
@@ -48,7 +55,7 @@ public class EnemySpawner : MonoBehaviour
         if (_waves.Count == 0)
         {
             Debug.LogWarning("EnemySpawner: No waves configured. Adding default wave.");
-            _waves.Add(new WaveSettings { EnemiesPerSecond = 1f, Duration = -1f });
+            _waves.Add(new WaveSettings { TotalEnemies = 100, Duration = 10f });
         }
         
         _enemySettingsCount = _enemySettingsList.Count;
@@ -71,7 +78,16 @@ public class EnemySpawner : MonoBehaviour
     {
         if (_waves.Count > 0)
         {
-            _spawnInterval = 1f / _waves[_currentWaveIndex].EnemiesPerSecond;
+            WaveSettings wave = _waves[_currentWaveIndex];
+            if (wave.Duration > 0 && wave.TotalEnemies > 0)
+            {
+                float enemiesPerSecond = wave.TotalEnemies / wave.Duration;
+                _spawnInterval = 1f / enemiesPerSecond;
+            }
+            else
+            {
+                _spawnInterval = 1f;
+            }
         }
     }
 
@@ -105,20 +121,38 @@ public class EnemySpawner : MonoBehaviour
         
         if (_enemySettingsCount == 0 || _waves.Count == 0) return;
 
+        // Handle delay between waves
+        if (_isInDelayBetweenWaves)
+        {
+            _delayTimer += deltaTime;
+            if (_delayTimer >= _delayBetweenWaves)
+            {
+                _isInDelayBetweenWaves = false;
+                _delayTimer = 0f;
+                _currentWaveIndex++;
+                _currentWaveTimer = 0f;
+                _enemiesSpawnedThisWave = 0;
+                CacheSpawnInterval();
+                OnWaveStarted?.Invoke(_currentWaveIndex);
+            }
+            return;
+        }
+
         _currentWaveTimer += deltaTime;
         WaveSettings currentWave = _waves[_currentWaveIndex];
         
-        if (_currentWaveIndex < _waves.Count - 1 && currentWave.Duration > 0 && _currentWaveTimer >= currentWave.Duration)
+        bool allEnemiesSpawned = _enemiesSpawnedThisWave >= currentWave.TotalEnemies;
+        bool durationReached = currentWave.Duration > 0 && _currentWaveTimer >= currentWave.Duration;
+        
+        if (_currentWaveIndex < _waves.Count - 1 && (allEnemiesSpawned || durationReached))
         {
-            _currentWaveIndex++;
-            _currentWaveTimer = 0f;
-            CacheSpawnInterval();
-            currentWave = _waves[_currentWaveIndex];
+            _isInDelayBetweenWaves = true;
+            return;
         }
 
         _timeSinceLastSpawn += deltaTime;
         
-        while (_timeSinceLastSpawn >= _spawnInterval)
+        while (_timeSinceLastSpawn >= _spawnInterval && _enemiesSpawnedThisWave < currentWave.TotalEnemies)
         {
             SpawnEnemy();
             _timeSinceLastSpawn -= _spawnInterval;
@@ -139,6 +173,7 @@ public class EnemySpawner : MonoBehaviour
         enemy.ActiveListIndex = _activeEnemies.Count;
         _activeEnemies.Add(enemy);
         _currentEnemyCount++;
+        _enemiesSpawnedThisWave++;
     }
 
     private BaseEnemy GetEnemyFromPool()
@@ -183,6 +218,7 @@ public class EnemySpawner : MonoBehaviour
     public void ReturnEnemyToPool(BaseEnemy enemy)
     {
         _currentEnemyCount--;
+        OnEnemyDied?.Invoke();
         
         int index = enemy.ActiveListIndex;
         int lastIndex = _activeEnemies.Count - 1;

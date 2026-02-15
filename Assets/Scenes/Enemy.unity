@@ -308,23 +308,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2336d10e2cfcedd47aaf755cf31fc08d, type: 2}
   - {fileID: 11400000, guid: 759fe92be24ee86468b121df4980b8db, type: 2}
   _waves:
-  - EnemiesPerSecond: 1
-    Duration: 4
-  - EnemiesPerSecond: 10
-    Duration: 4
-  - EnemiesPerSecond: 100
-    Duration: 4
-  - EnemiesPerSecond: 250
-    Duration: 4
-  - EnemiesPerSecond: 500
-    Duration: 4
-  - EnemiesPerSecond: 750
-    Duration: 4
-  - EnemiesPerSecond: 1000
-    Duration: -1
+  - TotalEnemies: 10
+    Duration: 3
+  - TotalEnemies: 25
+    Duration: 3
+  - TotalEnemies: 50
+    Duration: 3
+  - TotalEnemies: 150
+    Duration: 5
+  - TotalEnemies: 250
+    Duration: 10
+  - TotalEnemies: 500
+    Duration: 5
+  - TotalEnemies: 1000
+    Duration: 5
+  - TotalEnemies: 5000
+    Duration: 5
   _spawnDistance: 1
   _initialPoolSize: 5000
   _poolExpansionSize: 5
+  _delayBetweenWaves: 2
 --- !u!1 &1110396939
 GameObject:
   m_ObjectHideFlags: 0
