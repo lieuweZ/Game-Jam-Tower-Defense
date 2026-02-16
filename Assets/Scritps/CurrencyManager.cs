@@ -1,8 +1,11 @@
-using System;
 using UnityEngine;
+using System;
+
 public class CurrencyManager : MonoBehaviour
 {
     public static CurrencyManager Instance { get; private set; }
+
+    [SerializeField] private int startingCoins = 100;
 
     private int currentCoins;
     public event Action<int> OnCurrencyChanged;
@@ -11,21 +14,21 @@ public class CurrencyManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            return;
         }
+
+        Instance = this;
+        currentCoins = startingCoins;
     }
 
     public bool TrySpendCoins(int amount)
     {
         if (amount > currentCoins)
         {
-            Debug.Log($"Purchase failed! Need {amount} coins, but only have {currentCoins}");
+            Debug.LogWarning($"Purchase failed! Need {amount} coins, but only have {currentCoins}");
             return false;
         }
 
