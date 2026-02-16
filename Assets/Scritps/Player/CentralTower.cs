@@ -1,0 +1,89 @@
+using UnityEngine;
+
+public class CentralTower : MonoBehaviour
+{
+    [Header("Attack Stats")]
+    [SerializeField] private int _damage = 10;
+    [SerializeField] private float _attackRange = 8f;
+    [SerializeField] private float _timeBetweenAttacks = 1f;
+
+    [Header("Rotation")]
+    [SerializeField] private float _rotationSpeed = 200f;
+
+    [Header("References")]
+    [SerializeField] private Transform _towerSprite;
+    [SerializeField] private Transform _firePoint;
+    [SerializeField] private LayerMask _enemyLayer;
+
+    private Transform _currentTarget;
+    private float _attackTimer;
+
+    private void Update()
+    {
+        FindTarget();
+
+        if (_currentTarget != null)
+        {
+            RotateTowardsTarget();
+            ShootTimer();
+        }
+    }
+
+    private void FindTarget()
+    {
+        Collider2D[] enemies = Physics2D.OverlapCircleAll(transform.position, _attackRange, _enemyLayer);
+
+        if (enemies.Length > 0)
+        {
+            // get first enemy
+            _currentTarget = enemies[0].transform;
+        }
+        else
+        {
+            _currentTarget = null;
+        }
+    }
+
+    private void RotateTowardsTarget()
+    {
+        Vector2 direction = _currentTarget.position - _towerSprite.position;
+        float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        // Smooth rotation
+        float currentAngle = _towerSprite.eulerAngles.z;
+        float newAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, _rotationSpeed * Time.deltaTime);
+
+        _towerSprite.rotation = Quaternion.Euler(0, 0, newAngle);
+
+    }
+
+    private void ShootTimer()
+    {
+        _attackTimer += Time.deltaTime;
+
+        if (_attackTimer >= _timeBetweenAttacks)
+        {
+            Shoot();
+            _attackTimer = 0f;
+        }
+    }
+
+    private void Shoot()
+    {
+        GameObject bullet = BulletPool.Instance.GetBullet();
+
+        if (bullet != null)
+        {
+            bullet.transform.position = _firePoint.position;
+            Quaternion correctedRotation = _firePoint.rotation * Quaternion.Euler(0, 0, -90f);
+            bullet.transform.rotation = correctedRotation;
+            bullet.GetComponent<Bullet>().Initialize(_currentTarget, _damage);
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, _attackRange);
+    }
+}
