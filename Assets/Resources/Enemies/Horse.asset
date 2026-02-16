@@ -10,7 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16fdc0a02047d36e7aea50e0fa00c284, type: 3}
-  m_Name: Enemy Setting
+  m_Name: Horse
   m_EditorClassIdentifier: Assembly-CSharp::EnemySettings
-  _speed: 5
-  _sprite: {fileID: -1567502727462201301, guid: 5c7e1b7090949c7018aa6598e33009b9, type: 3}
+  _speed: 4
+  _damage: 2
+  _health: 1
+  _worth: 5
+  _sprite: {fileID: 2746184192854417894, guid: 5c7e1b7090949c7018aa6598e33009b9, type: 3}
