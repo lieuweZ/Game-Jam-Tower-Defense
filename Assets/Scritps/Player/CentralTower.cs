@@ -5,7 +5,7 @@ public class CentralTower : MonoBehaviour
     [Header("Attack Stats")]
     [SerializeField] private int _damage = 10;
     [SerializeField] private float _attackRange = 8f;
-    [SerializeField] private float _timeBetweenAttacks = 1f;
+    [SerializeField] private float _timeBetweenAttacks = 0.5f;
 
     [Header("Rotation")]
     [SerializeField] private float _rotationSpeed = 200f;

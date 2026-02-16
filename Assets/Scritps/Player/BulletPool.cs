@@ -6,7 +6,7 @@ public class BulletPool : MonoBehaviour
     public static BulletPool Instance;
 
     public GameObject bulletPrefab;
-    public int poolSize = 50;
+    public int poolSize = 30;
 
     private List<GameObject> pool = new List<GameObject>();
 
@@ -36,7 +36,7 @@ public class BulletPool : MonoBehaviour
         }
         return null;
     }
-    
+
     // Put bullet back in pool
     public void ReturnBullet(GameObject bullet)
     {
