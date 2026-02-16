@@ -145,7 +145,7 @@ Grid:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 311569537}
   m_Enabled: 1
-  m_CellSize: {x: 0.5, y: 0.5, z: 1}
+  m_CellSize: {x: 1, y: 1, z: 1}
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
@@ -178,8 +178,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TileGrid
   _width: 18
   _height: 10
+  _tileSize: 1
   _groundTile: {fileID: 5519954673728501421, guid: 3efaec341dfeaf645acce932111a2783, type: 3}
-  _treeTile: {fileID: -7189006344691312498, guid: 0533e9a389f2ec94d822d405d41f2aa3, type: 3}
+  _decorations:
+  - sprite: {fileID: -9148667331172037504, guid: 5c7e1b7090949c7018aa6598e33009b9, type: 3}
+    spawnChance: 0.2
+    name: Tree
+  - sprite: {fileID: -8123607811336772292, guid: 5c7e1b7090949c7018aa6598e33009b9, type: 3}
+    spawnChance: 0.1
+    name: TreeBundle
   _cam: {fileID: 1846069227}
 --- !u!1 &1846069224
 GameObject:
