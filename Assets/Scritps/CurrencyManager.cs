@@ -24,11 +24,11 @@ public class CurrencyManager : MonoBehaviour
         currentCoins = startingCoins;
     }
 
-    public bool TrySpendCoins(int amount)
+    public bool SpendCoins(int amount)
     {
         if (amount > currentCoins)
         {
-            Debug.LogWarning($"Purchase failed! Need {amount} coins, but only have {currentCoins}");
+            Debug.Log($"Purchase failed! Need {amount} coins, but only have {currentCoins}");
             return false;
         }
 
