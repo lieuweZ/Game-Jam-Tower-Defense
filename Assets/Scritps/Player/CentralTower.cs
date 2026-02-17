@@ -59,6 +59,8 @@ public class CentralTower : MonoBehaviour
 
     private void ShootTimer()
     {
+        // Count up timer, shoots when timer reaches _timeBetweenAttacks.
+        // //After shooting reset timer and repeat process.
         _attackTimer += Time.deltaTime;
 
         if (_attackTimer >= _timeBetweenAttacks)
@@ -70,13 +72,19 @@ public class CentralTower : MonoBehaviour
 
     private void Shoot()
     {
+        // get bullet from bullet pool
         GameObject bullet = BulletPool.Instance.GetBullet();
 
         if (bullet != null)
         {
+            // If there is a bullet, set bullet to firepoint pos;
             bullet.transform.position = _firePoint.position;
+
+            // Correct rotation by -90 degrees, because bullet sprite points upwards by default
             Quaternion correctedRotation = _firePoint.rotation * Quaternion.Euler(0, 0, -90f);
             bullet.transform.rotation = correctedRotation;
+
+            // Give target and damage to bullet;
             bullet.GetComponent<Bullet>().Initialize(_currentTarget, _damage);
         }
     }

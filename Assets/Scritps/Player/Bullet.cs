@@ -21,8 +21,17 @@ public class Bullet : MonoBehaviour
         }
         else
 
-        transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
+            MoveTowardsTarget();
+            CheckHit();
+    }
 
+    private void MoveTowardsTarget()
+    {
+        transform.position = Vector2.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
+    }
+
+    private void CheckHit()
+    {
         // Check if bullet hits target in a certain range
         if (Vector2.Distance(transform.position, target.position) < 0.2f)
         {

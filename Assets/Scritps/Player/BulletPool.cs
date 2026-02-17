@@ -14,7 +14,7 @@ public class BulletPool : MonoBehaviour
     {
         Instance = this;
 
-        // Initialiseer de pool met inactieve bullets
+        // Fill the pool with inactive bullets on startup
         for (int i = 0; i < poolSize; i++)
         {
             GameObject bullet = Instantiate(bulletPrefab);
