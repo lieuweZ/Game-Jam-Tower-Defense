@@ -4,6 +4,7 @@ public struct EnemyData
 {
     public float PositionX;
     public float PositionY;
+    public float CurrentHealth;
     public float DirectionX;
     public float DirectionY;
     public float Speed;
