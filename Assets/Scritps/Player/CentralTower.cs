@@ -21,6 +21,34 @@ public class CentralTower : MonoBehaviour
 
     private void Update()
     {
+        EnemyData[] enemies = EnemyManager.Instance.ActiveEnemies;
+        int l = enemies.Length;
+
+        for (int i = 0; i < l; i++)
+        {
+            Vector2 pos = new(enemies[i].PositionX, enemies[i].PositionY);
+            if (Vector2.Distance(Vector2.zero, pos) > _attackRange)
+            {
+                // get bullet from bullet pool
+                GameObject bullet = BulletPool.Instance.GetBullet();
+
+                if (bullet != null)
+                {
+                    // If there is a bullet, set bullet to firepoint pos;
+                    bullet.transform.position = _firePoint.position;
+
+                    // Correct rotation by -90 degrees, because bullet sprite points upwards by default
+                    Quaternion correctedRotation = _firePoint.rotation * Quaternion.Euler(0, 0, _adjustRotate);
+                    bullet.transform.rotation = correctedRotation;
+
+                    // Give target and damage to bullet;
+                    bullet.GetComponent<Bullet>().Initialize(_currentTarget, _damage);
+                }
+            }
+        }
+
+        return;
+
         FindTarget();
 
         if (_currentTarget != null)
@@ -29,7 +57,7 @@ public class CentralTower : MonoBehaviour
 
             if (IsAimingAtTarget(targetAngle))
             {
-            ShootTimer();
+                ShootTimer();
             }
         }
     }
