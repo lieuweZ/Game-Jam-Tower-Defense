@@ -5,10 +5,11 @@ public class CentralTower : MonoBehaviour
     [Header("Attack Stats")]
     [SerializeField] private int _damage = 10;
     [SerializeField] private float _attackRange = 8f;
-    [SerializeField] private float _timeBetweenAttacks = 0.5f;
+    [SerializeField] private float _timeBetweenAttacks = 0.2f;
 
     [Header("Rotation")]
-    [SerializeField] private float _rotationSpeed = 200f;
+    [SerializeField] private float _rotationSpeed = 250f;
+    [SerializeField] private float _adjustRotate = -45f;
 
     [Header("References")]
     [SerializeField] private Transform _towerSprite;
@@ -24,8 +25,12 @@ public class CentralTower : MonoBehaviour
 
         if (_currentTarget != null)
         {
-            RotateTowardsTarget();
+            float targetAngle = RotateTowardsTarget();
+
+            if (IsAimingAtTarget(targetAngle))
+            {
             ShootTimer();
+            }
         }
     }
 
@@ -44,7 +49,7 @@ public class CentralTower : MonoBehaviour
         }
     }
 
-    private void RotateTowardsTarget()
+    private float RotateTowardsTarget()
     {
         Vector2 direction = _currentTarget.position - _towerSprite.position;
         float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -54,7 +59,13 @@ public class CentralTower : MonoBehaviour
         float newAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, _rotationSpeed * Time.deltaTime);
 
         _towerSprite.rotation = Quaternion.Euler(0, 0, newAngle);
+        return targetAngle;
+    }
 
+    private bool IsAimingAtTarget(float targetAngle)
+    {
+        float currentAngle = _towerSprite.eulerAngles.z;
+        return Mathf.Abs(Mathf.DeltaAngle(currentAngle, targetAngle)) < 5f;
     }
 
     private void ShootTimer()
@@ -81,7 +92,7 @@ public class CentralTower : MonoBehaviour
             bullet.transform.position = _firePoint.position;
 
             // Correct rotation by -90 degrees, because bullet sprite points upwards by default
-            Quaternion correctedRotation = _firePoint.rotation * Quaternion.Euler(0, 0, -90f);
+            Quaternion correctedRotation = _firePoint.rotation * Quaternion.Euler(0, 0, _adjustRotate);
             bullet.transform.rotation = correctedRotation;
 
             // Give target and damage to bullet;
