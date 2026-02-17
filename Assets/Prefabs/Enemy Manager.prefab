@@ -47,21 +47,14 @@ MonoBehaviour:
   _enemyMesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
   _baseEnemyMaterial: {fileID: 2100000, guid: 2f1a0e8371e032a8cb10c67aade55a69, type: 2}
   _waves:
-  - TotalEnemies: 1000000
-    Duration: 1
-    _enemies:
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
   - TotalEnemies: 3
     Duration: 1
     _enemies:
     - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-  - TotalEnemies: 100
+  - TotalEnemies: 10
     Duration: 5
     _enemies:
     - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
     - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
   - TotalEnemies: 100
     Duration: 5
@@ -69,7 +62,6 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
     - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
     - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
   - TotalEnemies: 500
     Duration: 5
     _enemies:
@@ -124,6 +116,15 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
     - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
   - TotalEnemies: 100000
+    Duration: 5
+    _enemies:
+    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
+    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
+    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
+    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
+    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
+  - TotalEnemies: 500000
     Duration: 5
     _enemies:
     - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
