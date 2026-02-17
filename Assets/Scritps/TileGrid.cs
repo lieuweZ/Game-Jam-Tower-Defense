@@ -17,6 +17,11 @@ public class TileGrid : MonoBehaviour
     [Header("Camera")]
     [SerializeField] private Transform _cam;
 
+    public int Width => _width;
+    public int Height => _height;
+    public float TileSize => _tileSize;
+    public Vector2 GridOrigin => Vector2.zero;
+
     private void Start()
     {
         // Controleer dat alles toegewezen is

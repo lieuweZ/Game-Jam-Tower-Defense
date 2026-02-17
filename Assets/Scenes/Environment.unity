@@ -119,6 +119,59 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &273622197
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 273622199}
+  - component: {fileID: 273622198}
+  m_Layer: 0
+  m_Name: SubTowerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &273622198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273622197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 410f41de069e1a5469708145654cc8d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SubTowerPlacement
+  _mainCamera: {fileID: 1846069226}
+  _tileGrid: {fileID: 311569541}
+  _towerPrefab: {fileID: 156607955065750211, guid: d4bd4535a67895f42a5f4fcf93331fac, type: 3}
+  _towerParent: {fileID: 0}
+  _gridSize: {x: 4, y: 4}
+  _tileSize: 1
+  _gridOrigin: {x: 0, y: 0}
+  _highlightColor: {r: 1, g: 1, b: 1, a: 0.5}
+  _invalidColor: {r: 1, g: 0, b: 0, a: 0.5}
+--- !u!4 &273622199
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273622197}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.27112, y: -0.52159, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &311569537
 GameObject:
   m_ObjectHideFlags: 0
@@ -183,10 +236,10 @@ MonoBehaviour:
   _decorations:
   - sprite: {fileID: -9148667331172037504, guid: 5c7e1b7090949c7018aa6598e33009b9, type: 3}
     spawnChance: 0.2
-    name: Tree
+    name: Decoration
   - sprite: {fileID: -8123607811336772292, guid: 5c7e1b7090949c7018aa6598e33009b9, type: 3}
     spawnChance: 0.1
-    name: TreeBundle
+    name: Decoration
   _cam: {fileID: 1846069227}
 --- !u!1 &1846069224
 GameObject:
@@ -331,3 +384,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 1846069227}
   - {fileID: 311569540}
+  - {fileID: 273622199}

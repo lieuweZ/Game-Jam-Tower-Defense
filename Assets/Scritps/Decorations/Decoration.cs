@@ -47,16 +47,16 @@ public static class Decoration
             decorationObj.transform.SetParent(parent);
         }
         
-        // Positioneer in het midden van de tile, iets hoger (z = -0.1)
+        // Positioneer in de linkeronderhoek van de tile
         decorationObj.transform.position = new Vector3(
-            x * tileSize + tileSize / 2f,
-            y * tileSize + tileSize / 2f,
-            -0.1f
+            x * tileSize,
+            y * tileSize,
+            0f
         );
 
         // Voeg SpriteRenderer toe en stel sprite in
         SpriteRenderer renderer = decorationObj.AddComponent<SpriteRenderer>();
         renderer.sprite = decoration.sprite;
-        renderer.sortingOrder = 1; // Zorg dat decoraties boven tiles worden getekend
+        renderer.sortingOrder = 1; // Zorg dat decoraties boven tiles maar onder torens worden getekend
     }
 }
