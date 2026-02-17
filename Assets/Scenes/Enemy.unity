@@ -676,6 +676,110 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.size
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[1].Duration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[0].TotalEnemies
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[1].TotalEnemies
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[3].TotalEnemies
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[4].TotalEnemies
+      value: 750
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[5].TotalEnemies
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[6].TotalEnemies
+      value: 2500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[7].TotalEnemies
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[8].TotalEnemies
+      value: 100000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[10].TotalEnemies
+      value: 500000
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[0]._enemies.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[1]._enemies.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[2]._enemies.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[3]._enemies.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.data[4]._enemies.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[0]._enemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[1]._enemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[1]._enemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[1]._enemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[1]._enemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[1]._enemies.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[1]._enemies.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[2]._enemies.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[3]._enemies.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: '_waves.Array.data[4]._enemies.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
