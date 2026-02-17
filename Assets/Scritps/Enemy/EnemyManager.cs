@@ -18,21 +18,22 @@ public class EnemyManager : MonoBehaviour
     public event Action<int> OnWaveStarted;
     public event Action<EnemySettings> OnEnemyDied;
 
-    private const int MAX_ENEMIES = 500000;
+    private const int MAX_ENEMIES = 1000000;
     private EnemyData[] _enemies = new EnemyData[MAX_ENEMIES];
     private int _currentEnemyCount = 0;
     public int CurrentEnemyCount => _currentEnemyCount;
     public EnemyData[] ActiveEnemies => _enemies;
     public int ActiveEnemyCount() => _currentEnemyCount;
 
-    private Dictionary<int, Material> _materialsByIndex = new Dictionary<int, Material>();
-    private Dictionary<int, Mesh> _meshesByIndex = new Dictionary<int, Mesh>();
+    private Material[] _materialsByIndex;
+    private Mesh[] _meshesByIndex;
     private Vector3[] _cachedScales;
-    
+    private int[][] _waveEnemyTypeIndices;
+
     private const int BATCH_SIZE = 1023;
     private Matrix4x4[][][] _batchedMatrices; // [type][batch][matrix]
-    private int[][] _batchCounts; // [type][batch]
-    private int[] _totalBatchesPerType;
+    private int[] _fullBatchCountsPerType;
+    private int[] _lastBatchCountsPerType;
     private int _maxBatchesPerType;
 
     private float _timeSinceLastSpawn = 0f;
@@ -42,18 +43,20 @@ public class EnemyManager : MonoBehaviour
     private bool _isInDelayBetweenWaves = false;
     private float _delayTimer = 0f;
     private float _spawnInterval;
-    
+
     private Camera _mainCamera;
     private float _extendedHalfWidth;
     private float _extendedHalfHeight;
+    private float _extendedWidth;
+    private float _extendedHeight;
     private readonly Vector2 _targetPosition = Vector2.zero;
     private int _enemySettingsCount;
     private List<EnemySettings> _allEnemySettings = new List<EnemySettings>();
     private Dictionary<EnemySettings, int> _enemySettingsToIndex = new Dictionary<EnemySettings, int>();
-    
+
     private Quaternion _wiggleRotationPositive;
     private Quaternion _wiggleRotationNegative;
-    
+
     private float _cosWiggle;
     private float _sinWiggle;
 
@@ -80,7 +83,7 @@ public class EnemyManager : MonoBehaviour
     private void Start()
     {
         _mainCamera = Camera.main;
-        
+
         CollectAllEnemySettings();
         _enemySettingsCount = _allEnemySettings.Count;
 
@@ -98,17 +101,17 @@ public class EnemyManager : MonoBehaviour
         InitializeRenderingBatches();
         CacheWiggleRotations();
     }
-    
+
     private void CollectAllEnemySettings()
     {
         _allEnemySettings.Clear();
         _enemySettingsToIndex.Clear();
-        
+
         foreach (var wave in _waves)
         {
             if (wave._enemies == null || wave._enemies.Length == 0)
                 continue;
-                
+
             foreach (var enemySetting in wave._enemies)
             {
                 if (enemySetting != null && !_enemySettingsToIndex.ContainsKey(enemySetting))
@@ -118,13 +121,53 @@ public class EnemyManager : MonoBehaviour
                 }
             }
         }
+
+        CacheWaveEnemyTypeIndices();
     }
-    
+
+    private void CacheWaveEnemyTypeIndices()
+    {
+        _waveEnemyTypeIndices = new int[_waves.Count][];
+
+        for (int waveIndex = 0; waveIndex < _waves.Count; waveIndex++)
+        {
+            EnemySettings[] waveEnemies = _waves[waveIndex]._enemies;
+            if (waveEnemies == null || waveEnemies.Length == 0)
+            {
+                _waveEnemyTypeIndices[waveIndex] = Array.Empty<int>();
+                continue;
+            }
+
+            int[] indices = new int[waveEnemies.Length];
+            int count = 0;
+
+            for (int enemyIndex = 0; enemyIndex < waveEnemies.Length; enemyIndex++)
+            {
+                EnemySettings enemySetting = waveEnemies[enemyIndex];
+                if (enemySetting == null) continue;
+
+                if (_enemySettingsToIndex.TryGetValue(enemySetting, out int settingIndex))
+                    indices[count++] = settingIndex;
+            }
+
+            if (count == indices.Length)
+            {
+                _waveEnemyTypeIndices[waveIndex] = indices;
+            }
+            else
+            {
+                int[] trimmed = new int[count];
+                Array.Copy(indices, trimmed, count);
+                _waveEnemyTypeIndices[waveIndex] = trimmed;
+            }
+        }
+    }
+
     private void CacheWiggleRotations()
     {
         _wiggleRotationPositive = Quaternion.Euler(0, 0, _wiggleAmount);
         _wiggleRotationNegative = Quaternion.Euler(0, 0, -_wiggleAmount);
-        
+
         float wiggleRad = _wiggleAmount * Mathf.Deg2Rad;
         _cosWiggle = Mathf.Cos(wiggleRad);
         _sinWiggle = Mathf.Sin(wiggleRad);
@@ -133,27 +176,28 @@ public class EnemyManager : MonoBehaviour
     private void InitializeRenderingBatches()
     {
         _maxBatchesPerType = (MAX_ENEMIES + BATCH_SIZE - 1) / BATCH_SIZE;
-        
+
+        _materialsByIndex = new Material[_enemySettingsCount];
+        _meshesByIndex = new Mesh[_enemySettingsCount];
         _batchedMatrices = new Matrix4x4[_enemySettingsCount][][];
-        _batchCounts = new int[_enemySettingsCount][];
-        _totalBatchesPerType = new int[_enemySettingsCount];
+        _fullBatchCountsPerType = new int[_enemySettingsCount];
+        _lastBatchCountsPerType = new int[_enemySettingsCount];
         _cachedScales = new Vector3[_enemySettingsCount];
 
         for (int i = 0; i < _enemySettingsCount; i++)
         {
             _batchedMatrices[i] = new Matrix4x4[_maxBatchesPerType][];
-            _batchCounts[i] = new int[_maxBatchesPerType];
-            
+
             for (int b = 0; b < _maxBatchesPerType; b++)
                 _batchedMatrices[i][b] = new Matrix4x4[BATCH_SIZE];
-                
+
             Material mat = new Material(_baseEnemyMaterial)
             {
                 enableInstancing = true
             };
 
             _cachedScales[i] = new Vector3(1f, 1f, 1f);
-            
+
             Sprite sprite = _allEnemySettings[i].Sprite;
             if (sprite == null)
             {
@@ -163,19 +207,19 @@ public class EnemyManager : MonoBehaviour
             }
 
             Texture2D tex = sprite.texture;
-            
+
             Mesh spriteMesh = new Mesh();
             spriteMesh.vertices = System.Array.ConvertAll(sprite.vertices, v => (Vector3)v);
             spriteMesh.uv = sprite.uv;
             spriteMesh.triangles = System.Array.ConvertAll(sprite.triangles, t => (int)t);
             spriteMesh.RecalculateNormals();
             spriteMesh.RecalculateBounds();
-            
+
             _meshesByIndex[i] = spriteMesh;
 
             mat.SetTexture("_BaseMap", tex);
             mat.SetColor("_BaseColor", Color.white);
-            
+
             _materialsByIndex[i] = mat;
         }
     }
@@ -207,22 +251,19 @@ public class EnemyManager : MonoBehaviour
         if (_enemySettingsCount == 0) return;
 
         float deltaTime = Time.deltaTime;
-        
+
         ProcessSpawning(deltaTime);
 
-        for (int t = 0; t < _enemySettingsCount; t++)
-        {
-            _totalBatchesPerType[t] = 0;
-            Array.Clear(_batchCounts[t], 0, _batchCounts[t].Length);
-        }
+        Array.Clear(_fullBatchCountsPerType, 0, _fullBatchCountsPerType.Length);
+        Array.Clear(_lastBatchCountsPerType, 0, _lastBatchCountsPerType.Length);
 
         for (int i = _currentEnemyCount - 1; i >= 0; i--)
         {
             ref EnemyData enemy = ref _enemies[i];
-            
+
             float absX = enemy.PositionX >= 0 ? enemy.PositionX : -enemy.PositionX;
             float absY = enemy.PositionY >= 0 ? enemy.PositionY : -enemy.PositionY;
-            
+
             if (absX < 0.5f && absY < 0.5f)
             {
                 KillEnemy(i);
@@ -243,36 +284,42 @@ public class EnemyManager : MonoBehaviour
 
             float cos = enemy.IsWiggleFlipped ? _cosWiggle : _cosWiggle;
             float sin = enemy.IsWiggleFlipped ? _sinWiggle : -_sinWiggle;
-            
+
             int typeIndex = enemy.SettingsIndex;
-            int batchIndex = _totalBatchesPerType[typeIndex];
-            int indexInBatch = _batchCounts[typeIndex][batchIndex];
-            
+            int batchIndex = _fullBatchCountsPerType[typeIndex];
+            int indexInBatch = _lastBatchCountsPerType[typeIndex];
+
             ref Matrix4x4 matrix = ref _batchedMatrices[typeIndex][batchIndex][indexInBatch];
             matrix.m00 = cos;
             matrix.m01 = -sin;
             matrix.m02 = 0f;
             matrix.m03 = enemy.PositionX;
-            
+
             matrix.m10 = sin;
             matrix.m11 = cos;
             matrix.m12 = 0f;
             matrix.m13 = enemy.PositionY;
-            
+
             matrix.m20 = 0f;
             matrix.m21 = 0f;
             matrix.m22 = 1f;
             matrix.m23 = 0f;
-            
+
             matrix.m30 = 0f;
             matrix.m31 = 0f;
             matrix.m32 = 0f;
             matrix.m33 = 1f;
-            
-            _batchCounts[typeIndex][batchIndex]++;
-            
-            if (_batchCounts[typeIndex][batchIndex] >= BATCH_SIZE)
-                _totalBatchesPerType[typeIndex]++;
+
+            indexInBatch++;
+            if (indexInBatch >= BATCH_SIZE)
+            {
+                _lastBatchCountsPerType[typeIndex] = 0;
+                _fullBatchCountsPerType[typeIndex] = batchIndex + 1;
+            }
+            else
+            {
+                _lastBatchCountsPerType[typeIndex] = indexInBatch;
+            }
         }
 
         DrawAllEnemies();
@@ -282,19 +329,20 @@ public class EnemyManager : MonoBehaviour
     {
         for (int typeIndex = 0; typeIndex < _enemySettingsCount; typeIndex++)
         {
-            int totalBatches = _totalBatchesPerType[typeIndex];
-            int lastBatchCount = _batchCounts[typeIndex][totalBatches];
-            
+            int totalBatches = _fullBatchCountsPerType[typeIndex];
+            int lastBatchCount = _lastBatchCountsPerType[typeIndex];
+
             if (totalBatches == 0 && lastBatchCount == 0) continue;
 
             Material mat = _materialsByIndex[typeIndex];
             Mesh mesh = _meshesByIndex[typeIndex];
+            Matrix4x4[][] typeMatrices = _batchedMatrices[typeIndex];
 
             for (int batchIndex = 0; batchIndex < totalBatches; batchIndex++)
-                Graphics.DrawMeshInstanced(mesh, 0, mat, _batchedMatrices[typeIndex][batchIndex], BATCH_SIZE);
-            
+                Graphics.DrawMeshInstanced(mesh, 0, mat, typeMatrices[batchIndex], BATCH_SIZE);
+
             if (lastBatchCount > 0)
-                Graphics.DrawMeshInstanced(mesh, 0, mat, _batchedMatrices[typeIndex][totalBatches], lastBatchCount);
+                Graphics.DrawMeshInstanced(mesh, 0, mat, typeMatrices[totalBatches], lastBatchCount);
         }
     }
 
@@ -318,10 +366,10 @@ public class EnemyManager : MonoBehaviour
 
         _currentWaveTimer += deltaTime;
         WaveSettings currentWave = _waves[_currentWaveIndex];
-        
+
         bool allEnemiesSpawned = _enemiesSpawnedThisWave >= currentWave.TotalEnemies;
         bool durationReached = currentWave.Duration > 0 && _currentWaveTimer >= currentWave.Duration;
-        
+
         if (_currentWaveIndex < _waves.Count - 1 && (allEnemiesSpawned || durationReached))
         {
             _isInDelayBetweenWaves = true;
@@ -338,40 +386,41 @@ public class EnemyManager : MonoBehaviour
 
     private void SpawnEnemy()
     {
-        if (_currentEnemyCount >= MAX_ENEMIES) 
+        if (_currentEnemyCount >= MAX_ENEMIES)
             return;
 
-        WaveSettings currentWave = _waves[_currentWaveIndex];
-        if (currentWave._enemies == null || currentWave._enemies.Length == 0)
-            return;
-            
-        EnemySettings settings = currentWave._enemies[Random.Range(0, currentWave._enemies.Length)];
-            
-        if (!_enemySettingsToIndex.TryGetValue(settings, out int randomSettingIndex))
+        int[] currentWaveEnemyTypeIndices = _waveEnemyTypeIndices[_currentWaveIndex];
+        int waveEnemyTypeCount = currentWaveEnemyTypeIndices.Length;
+        if (waveEnemyTypeCount == 0)
             return;
 
-        Vector2 spawnPos = GetRandomSpawnPositionOutsideCamera();
-        
-        float dx = -spawnPos.x;
-        float dy = -spawnPos.y;
+        int randomSettingIndex = currentWaveEnemyTypeIndices[Random.Range(0, waveEnemyTypeCount)];
+        EnemySettings settings = _allEnemySettings[randomSettingIndex];
+
+        float spawnSample = Random.value;
+        GetRandomSpawnPositionOutsideCamera(spawnSample, out float spawnX, out float spawnY);
+
+        float dx = -spawnX;
+        float dy = -spawnY;
         float distSq = dx * dx + dy * dy;
         float invDist = FastInvSqrt(distSq);
         float dirX = dx * invDist;
         float dirY = dy * invDist;
-        
-        _enemies[_currentEnemyCount] = new EnemyData
-        {
-            PositionX = spawnPos.x,
-            PositionY = spawnPos.y,
-            DirectionX = dirX,
-            DirectionY = dirY,
-            Speed = settings.Speed,
-            WiggleTimer = 0f,
-            IsWiggleFlipped = Random.value > 0.5f,
-            RotationAngle = 0f,
-            SettingsIndex = randomSettingIndex,
-            Scale = _cachedScales[randomSettingIndex]
-        };
+
+        float wiggleSeed = spawnSample * 1.6180339f;
+        wiggleSeed -= Mathf.Floor(wiggleSeed);
+
+        ref EnemyData enemy = ref _enemies[_currentEnemyCount];
+        enemy.PositionX = spawnX;
+        enemy.PositionY = spawnY;
+        enemy.DirectionX = dirX;
+        enemy.DirectionY = dirY;
+        enemy.Speed = settings.Speed;
+        enemy.WiggleTimer = 0f;
+        enemy.IsWiggleFlipped = wiggleSeed > 0.5f;
+        enemy.RotationAngle = 0f;
+        enemy.SettingsIndex = randomSettingIndex;
+        enemy.Scale = _cachedScales[randomSettingIndex];
 
         _currentEnemyCount++;
         _enemiesSpawnedThisWave++;
@@ -383,7 +432,21 @@ public class EnemyManager : MonoBehaviour
         OnEnemyDied?.Invoke(_allEnemySettings[_enemies[arrayIndex].SettingsIndex]);
 
         if (arrayIndex != _currentEnemyCount)
-            _enemies[arrayIndex] = _enemies[_currentEnemyCount];
+        {
+            ref EnemyData destination = ref _enemies[arrayIndex];
+            ref EnemyData source = ref _enemies[_currentEnemyCount];
+
+            destination.PositionX = source.PositionX;
+            destination.PositionY = source.PositionY;
+            destination.DirectionX = source.DirectionX;
+            destination.DirectionY = source.DirectionY;
+            destination.Speed = source.Speed;
+            destination.WiggleTimer = source.WiggleTimer;
+            destination.IsWiggleFlipped = source.IsWiggleFlipped;
+            destination.RotationAngle = source.RotationAngle;
+            destination.SettingsIndex = source.SettingsIndex;
+            destination.Scale = source.Scale;
+        }
     }
 
     private void CacheCameraBounds()
@@ -392,31 +455,47 @@ public class EnemyManager : MonoBehaviour
         float cameraWidth = cameraHeight * _mainCamera.aspect;
         _extendedHalfWidth = (cameraWidth / 2f) + _spawnDistance;
         _extendedHalfHeight = (cameraHeight / 2f) + _spawnDistance;
+        _extendedWidth = _extendedHalfWidth * 2f;
+        _extendedHeight = _extendedHalfHeight * 2f;
     }
 
     private void CacheSpawnInterval()
     {
         if (_waves.Count == 0) return;
-        
+
         WaveSettings wave = _waves[_currentWaveIndex];
         _spawnInterval = (wave.Duration > 0 && wave.TotalEnemies > 0) ? (1f / (wave.TotalEnemies / wave.Duration)) : 1f;
     }
 
-    private Vector2 GetRandomSpawnPositionOutsideCamera()
+    private void GetRandomSpawnPositionOutsideCamera(float sample01, out float x, out float y)
     {
-        float side = Random.value * 2f;
-        
-        if (side < 1f)
+        float scaled = sample01 * 4f;
+        int side = (int)scaled;
+        if (side > 3) side = 3;
+        float t = scaled - side;
+
+        if (side == 0)
         {
-            float x = Random.Range(-_extendedHalfWidth, _extendedHalfWidth);
-            float y = side < 0.5f ? _extendedHalfHeight : -_extendedHalfHeight;
-            return new Vector2(x, y);
+            x = -_extendedHalfWidth + (_extendedWidth * t);
+            y = _extendedHalfHeight;
+            return;
         }
-        else
+
+        if (side == 1)
         {
-            float x = side < 1.5f ? _extendedHalfWidth : -_extendedHalfWidth;
-            float y = Random.Range(-_extendedHalfHeight, _extendedHalfHeight);
-            return new Vector2(x, y);
+            x = -_extendedHalfWidth + (_extendedWidth * t);
+            y = -_extendedHalfHeight;
+            return;
         }
+
+        if (side == 2)
+        {
+            x = _extendedHalfWidth;
+            y = -_extendedHalfHeight + (_extendedHeight * t);
+            return;
+        }
+
+        x = -_extendedHalfWidth;
+        y = -_extendedHalfHeight + (_extendedHeight * t);
     }
 }

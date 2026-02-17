@@ -256,138 +256,17 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &418994641
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 418994642}
-  - component: {fileID: 418994643}
-  m_Layer: 0
-  m_Name: Enemy Manager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &418994642
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 418994641}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &418994643
+--- !u!114 &418994643 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+  m_PrefabInstance: {fileID: 3779032104545319925}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 418994641}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41680b2645871411bb4fc168b293b359, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  _enemyMesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
-  _baseEnemyMaterial: {fileID: 2100000, guid: 2f1a0e8371e032a8cb10c67aade55a69, type: 2}
-  _waves:
-  - TotalEnemies: 10
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-  - TotalEnemies: 10
-    Duration: 3
-    _enemies:
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
-  - TotalEnemies: 3
-    Duration: 1
-    _enemies:
-    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-  - TotalEnemies: 100
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-  - TotalEnemies: 100
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
-  - TotalEnemies: 500
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
-    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-  - TotalEnemies: 750
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
-    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
-  - TotalEnemies: 1000
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
-    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
-  - TotalEnemies: 2500
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
-    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
-  - TotalEnemies: 10000
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
-    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
-  - TotalEnemies: 100000
-    Duration: 5
-    _enemies:
-    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
-    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
-    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
-    - {fileID: 11400000, guid: 7df5b06f5d8ad3d4cbafe2e9a932f3f5, type: 2}
-    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
-    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
-  _spawnDistance: 1
-  _delayBetweenWaves: 0.1
-  _wiggleInterval: 0.25
-  _wiggleAmount: 12
 --- !u!1 &1110396939
 GameObject:
   m_ObjectHideFlags: 0
@@ -745,11 +624,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2070341168}
   m_CullTransparentMesh: 1
+--- !u!1001 &3779032104545319925
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742731484803087668, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8712552070673587022, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: m_Name
+      value: Enemy Manager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 48472067}
-  - {fileID: 418994642}
+  - {fileID: 3779032104545319925}
   - {fileID: 1472799393}
   - {fileID: 1110396942}
