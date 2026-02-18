@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CentralTower : MonoBehaviour
 {
@@ -7,15 +9,96 @@ public class CentralTower : MonoBehaviour
     [SerializeField] private float _attackRange = 8f;
     [SerializeField] private float _fireRate = 5f;
 
+    [Header("Health")]
+    [SerializeField] private int _maxHealth = 100;
+
     [Header("References")]
     [SerializeField] private Transform _towerSprite;
     [SerializeField] private Transform _firePoint;
+    [SerializeField] private SquareDamageZone _damageZone;
+
+    [Header("UI")]
+    [SerializeField] private Slider _healthBar;
+    [SerializeField] private Text _healthText;
+
+    [Header("Health Bar FX")]
+    [SerializeField] private float _healthBarLerpSpeed = 8f;
+    [SerializeField] private float _flashDuration = 0.1f;
+
+    public int CurrentHealth { get; private set; }
+    public event Action OnDamaged;
+    public event Action OnDeath;
 
     private float _fireTimer;
     private int _nextTargetOffset;
+    private bool _isDead;
+    private float _displayedHealth;
+    private float _flashTimer;
+    private Image _healthBarFill;
+    private Color _originalFillColor;
+
+    private void Start()
+    {
+        CurrentHealth = _maxHealth;
+        _displayedHealth = CurrentHealth;
+
+        _healthBar.maxValue = _maxHealth;
+        _healthBar.value = CurrentHealth;
+        _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
+
+        _healthBarFill = _healthBar.fillRect.GetComponent<Image>();
+        if (_healthBarFill != null)
+            _originalFillColor = _healthBarFill.color;
+
+        if (_damageZone != null)
+            _damageZone.OnEnemyKilled += OnEnemyReachedZone;
+    }
+
+    private void OnDestroy()
+    {
+        if (_damageZone != null)
+            _damageZone.OnEnemyKilled -= OnEnemyReachedZone;
+    }
+
+    private void OnEnemyReachedZone(EnemySettings enemy)
+    {
+        if (_isDead) return;
+
+        int damage = Mathf.RoundToInt(enemy.Damage);
+        if (damage <= 0) damage = 1;
+
+        CurrentHealth -= damage;
+        if (CurrentHealth < 0) CurrentHealth = 0;
+
+        _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
+
+        _flashTimer = _flashDuration;
+        if (_healthBarFill != null)
+            _healthBarFill.color = Color.white;
+
+        OnDamaged?.Invoke();
+
+        if (CurrentHealth <= 0)
+        {
+            _isDead = true;
+            OnDeath?.Invoke();
+        }
+    }
 
     private void Update()
     {
+        _displayedHealth = Mathf.Lerp(_displayedHealth, CurrentHealth, Time.deltaTime * _healthBarLerpSpeed);
+        _healthBar.value = _displayedHealth;
+
+        if (_flashTimer > 0f)
+        {
+            _flashTimer -= Time.deltaTime;
+            if (_flashTimer <= 0f && _healthBarFill != null)
+                _healthBarFill.color = _originalFillColor;
+        }
+
+        if (_isDead) return;
+
         EnemyData[] enemies = EnemyManager.Instance.ActiveEnemies;
         int enemyCount = EnemyManager.Instance.ActiveEnemyCount();
 
@@ -35,7 +118,6 @@ public class CentralTower : MonoBehaviour
         {
             _fireTimer -= fireInterval;
 
-            // Re-find target each shot since previous target is now marked
             targetIndex = FindNextTargetInRange(enemies, enemyCount);
             if (targetIndex < 0) break;
 
