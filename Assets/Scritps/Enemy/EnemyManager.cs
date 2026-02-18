@@ -33,6 +33,34 @@ public class EnemyManager : MonoBehaviour
     public EnemyData[] ActiveEnemies => _enemies;
     public int ActiveEnemyCount() => _currentEnemyCount;
 
+    private int _nextUniqueId;
+
+    public void DamageEnemy(int index, int damage)
+    {
+        if (index < 0 || index >= _currentEnemyCount) return;
+        _enemies[index].Health -= damage;
+    }
+
+    public void MarkEnemy(int index)
+    {
+        if (index < 0 || index >= _currentEnemyCount) return;
+        _enemies[index].MarkedForDeath = true;
+    }
+
+    public int FindEnemyByUniqueId(int uniqueId, int hintIndex)
+    {
+        if (hintIndex >= 0 && hintIndex < _currentEnemyCount && _enemies[hintIndex].UniqueId == uniqueId)
+            return hintIndex;
+
+        for (int i = 0; i < _currentEnemyCount; i++)
+        {
+            if (_enemies[i].UniqueId == uniqueId)
+                return i;
+        }
+
+        return -1;
+    }
+
     private Material[] _materialsByIndex;
     private Mesh[] _meshesByIndex;
     private Vector3[] _cachedScales;
@@ -371,7 +399,7 @@ public class EnemyManager : MonoBehaviour
             enemy.PositionX += enemy.DirectionX * distanceToMove;
             enemy.PositionY += enemy.DirectionY * distanceToMove;
 
-            if (IsInsideKillZone(enemy.PositionX, enemy.PositionY))
+            if (IsInsideKillZone(enemy.PositionX, enemy.PositionY) || enemy.Health <= 0)
             {
                 KillEnemy(i);
                 continue;
@@ -525,6 +553,9 @@ public class EnemyManager : MonoBehaviour
         enemy.RotationAngle = 0f;
         enemy.SettingsIndex = randomSettingIndex;
         enemy.Scale = _cachedScales[randomSettingIndex];
+        enemy.Health = settings.Health;
+        enemy.UniqueId = _nextUniqueId++;
+        enemy.MarkedForDeath = false;
 
         _currentEnemyCount++;
         _enemiesSpawnedThisWave++;
@@ -551,6 +582,9 @@ public class EnemyManager : MonoBehaviour
             destination.RotationAngle = source.RotationAngle;
             destination.SettingsIndex = source.SettingsIndex;
             destination.Scale = source.Scale;
+            destination.Health = source.Health;
+            destination.UniqueId = source.UniqueId;
+            destination.MarkedForDeath = source.MarkedForDeath;
         }
     }
 

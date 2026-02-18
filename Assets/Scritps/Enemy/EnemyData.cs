@@ -13,4 +13,7 @@ public struct EnemyData
     public float RotationAngle;
     public int SettingsIndex;
     public Vector3 Scale;
+    public int Health;
+    public int UniqueId;
+    public bool MarkedForDeath;
 }
