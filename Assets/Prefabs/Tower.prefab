@@ -189,7 +189,7 @@ MonoBehaviour:
   _maxHealth: 100
   _towerSprite: {fileID: 1209077122432042107}
   _firePoint: {fileID: 3294438288891448795}
-  _damageZone: {fileID: 0}
+  _damageZone: {fileID: 6655315939940049163}
 --- !u!1 &8679957253434313355
 GameObject:
   m_ObjectHideFlags: 0
