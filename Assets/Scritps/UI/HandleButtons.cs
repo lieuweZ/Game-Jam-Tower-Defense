@@ -17,15 +17,18 @@ public class HandleButtons : MonoBehaviour
     private void OnEnable()
     {
         _button.onClick.AddListener(OnClicked);
+        Debug.Log("Button enabled");
     }
 
     private void OnDisable()
     {
         _button.onClick.RemoveListener(OnClicked);
+        Debug.Log("Button disabled");
     }
 
     private void OnClicked()
     {
         SceneManager.LoadScene(_sceneName);
+        Debug.Log("Button clicked" + _sceneName);
     }
 }
