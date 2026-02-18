@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CentralTower : MonoBehaviour
@@ -7,15 +8,58 @@ public class CentralTower : MonoBehaviour
     [SerializeField] private float _attackRange = 8f;
     [SerializeField] private float _fireRate = 5f;
 
+    [Header("Health")]
+    [SerializeField] private int _maxHealth = 100;
+
     [Header("References")]
     [SerializeField] private Transform _towerSprite;
     [SerializeField] private Transform _firePoint;
+    [SerializeField] private SquareDamageZone _damageZone;
+
+    public int CurrentHealth { get; private set; }
+    public event Action OnDamaged;
+    public event Action OnDeath;
 
     private float _fireTimer;
     private int _nextTargetOffset;
+    private bool _isDead;
+
+    private void Start()
+    {
+        CurrentHealth = _maxHealth;
+
+        if (_damageZone != null)
+            _damageZone.OnEnemyKilled += OnEnemyReachedZone;
+    }
+
+    private void OnDestroy()
+    {
+        if (_damageZone != null)
+            _damageZone.OnEnemyKilled -= OnEnemyReachedZone;
+    }
+
+    private void OnEnemyReachedZone(EnemySettings enemy)
+    {
+        if (_isDead) return;
+
+        int damage = Mathf.RoundToInt(enemy.Damage);
+        if (damage <= 0) damage = 1;
+
+        CurrentHealth -= damage;
+        OnDamaged?.Invoke();
+
+        if (CurrentHealth <= 0)
+        {
+            CurrentHealth = 0;
+            _isDead = true;
+            OnDeath?.Invoke();
+        }
+    }
 
     private void Update()
     {
+        if (_isDead) return;
+
         EnemyData[] enemies = EnemyManager.Instance.ActiveEnemies;
         int enemyCount = EnemyManager.Instance.ActiveEnemyCount();
 
@@ -35,7 +79,6 @@ public class CentralTower : MonoBehaviour
         {
             _fireTimer -= fireInterval;
 
-            // Re-find target each shot since previous target is now marked
             targetIndex = FindNextTargetInRange(enemies, enemyCount);
             if (targetIndex < 0) break;
 

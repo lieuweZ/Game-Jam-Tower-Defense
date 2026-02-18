@@ -5,13 +5,6 @@ using Random = UnityEngine.Random;
 
 public class EnemyManager : MonoBehaviour
 {
-    [Serializable]
-    public struct SquareDamageZone
-    {
-        public Vector2 Center;
-        public float Size;
-    }
-
     public static EnemyManager Instance { get; private set; }
 
     [SerializeField] private Mesh _enemyMesh;
@@ -21,7 +14,6 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private float _delayBetweenWaves = 3f;
     [SerializeField] private float _wiggleInterval = 0.25f;
     [SerializeField] private float _wiggleAmount = 12f;
-    [SerializeField] private List<SquareDamageZone> _damageZones = new List<SquareDamageZone>();
 
     public event Action<int> OnWaveStarted;
     public event Action<EnemySettings> OnEnemyDied;
@@ -100,6 +92,7 @@ public class EnemyManager : MonoBehaviour
     private float[] _damageZoneCenterY = Array.Empty<float>();
     private float[] _damageZoneHalfSize = Array.Empty<float>();
     private int _damageZoneCount;
+    private List<SquareDamageZone> _registeredZones = new List<SquareDamageZone>();
 
     private static float FastInvSqrt(float x)
     {
@@ -141,47 +134,26 @@ public class EnemyManager : MonoBehaviour
         CacheSpawnInterval();
         InitializeRenderingBatches();
         CacheWiggleRotations();
-        CacheDamageZones();
+        RebuildDamageZoneCache();
     }
 
-    public void SetDamageZones(List<SquareDamageZone> zones)
+    public void RegisterDamageZone(SquareDamageZone zone)
     {
-        _damageZones.Clear();
-        if (zones != null && zones.Count > 0)
-            _damageZones.AddRange(zones);
-
-        CacheDamageZones();
+        if (zone == null || _registeredZones.Contains(zone)) return;
+        _registeredZones.Add(zone);
+        RebuildDamageZoneCache();
     }
 
-    public void AddDamageZone(Vector2 center, float size)
+    public void UnregisterDamageZone(SquareDamageZone zone)
     {
-        if (size <= 0f)
-            return;
-
-        _damageZones.Add(new SquareDamageZone
-        {
-            Center = center,
-            Size = size
-        });
-
-        CacheDamageZones();
+        if (_registeredZones.Remove(zone))
+            RebuildDamageZoneCache();
     }
 
-    public void AddDamageZone(Vector2 center, float size, float damagePerSecond)
+    private void RebuildDamageZoneCache()
     {
-        AddDamageZone(center, size);
-    }
-
-    public void ClearDamageZones()
-    {
-        _damageZones.Clear();
-        CacheDamageZones();
-    }
-
-    private void CacheDamageZones()
-    {
-        int sourceCount = _damageZones.Count;
-        if (sourceCount == 0)
+        int count = _registeredZones.Count;
+        if (count == 0)
         {
             _damageZoneCenterX = Array.Empty<float>();
             _damageZoneCenterY = Array.Empty<float>();
@@ -190,18 +162,18 @@ public class EnemyManager : MonoBehaviour
             return;
         }
 
-        if (_damageZoneCenterX.Length < sourceCount)
+        if (_damageZoneCenterX.Length < count)
         {
-            _damageZoneCenterX = new float[sourceCount];
-            _damageZoneCenterY = new float[sourceCount];
-            _damageZoneHalfSize = new float[sourceCount];
+            _damageZoneCenterX = new float[count];
+            _damageZoneCenterY = new float[count];
+            _damageZoneHalfSize = new float[count];
         }
 
         int writeCount = 0;
-        for (int i = 0; i < sourceCount; i++)
+        for (int i = 0; i < count; i++)
         {
-            SquareDamageZone zone = _damageZones[i];
-            if (zone.Size <= 0f)
+            SquareDamageZone zone = _registeredZones[i];
+            if (zone == null || zone.Size <= 0f)
                 continue;
 
             _damageZoneCenterX[writeCount] = zone.Center.x;
@@ -213,10 +185,10 @@ public class EnemyManager : MonoBehaviour
         _damageZoneCount = writeCount;
     }
 
-    private bool IsInsideKillZone(float enemyX, float enemyY)
+    private int FindKillZoneIndex(float enemyX, float enemyY)
     {
         if (_damageZoneCount == 0)
-            return false;
+            return -1;
 
         for (int i = 0; i < _damageZoneCount; i++)
         {
@@ -230,10 +202,10 @@ public class EnemyManager : MonoBehaviour
             if (dy > _damageZoneHalfSize[i])
                 continue;
 
-            return true;
+            return i;
         }
 
-        return false;
+        return -1;
     }
 
     private void CollectAllEnemySettings()
@@ -399,8 +371,18 @@ public class EnemyManager : MonoBehaviour
             enemy.PositionX += enemy.DirectionX * distanceToMove;
             enemy.PositionY += enemy.DirectionY * distanceToMove;
 
-            if (IsInsideKillZone(enemy.PositionX, enemy.PositionY) || enemy.Health <= 0)
+            if (enemy.Health <= 0)
             {
+                KillEnemy(i);
+                continue;
+            }
+
+            int zoneIndex = FindKillZoneIndex(enemy.PositionX, enemy.PositionY);
+            if (zoneIndex >= 0)
+            {
+                EnemySettings settings = _allEnemySettings[enemy.SettingsIndex];
+                if (zoneIndex < _registeredZones.Count)
+                    _registeredZones[zoneIndex].NotifyEnemyKilled(settings);
                 KillEnemy(i);
                 continue;
             }
@@ -640,15 +622,15 @@ public class EnemyManager : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        if (_damageZones == null || _damageZones.Count == 0)
+        if (_registeredZones == null || _registeredZones.Count == 0)
             return;
 
         Gizmos.color = new Color(1f, 0f, 0f, 0.5f);
 
-        for (int i = 0; i < _damageZones.Count; i++)
+        for (int i = 0; i < _registeredZones.Count; i++)
         {
-            SquareDamageZone zone = _damageZones[i];
-            if (zone.Size <= 0f)
+            SquareDamageZone zone = _registeredZones[i];
+            if (zone == null || zone.Size <= 0f)
                 continue;
 
             Vector3 center = new Vector3(zone.Center.x, zone.Center.y, 0f);

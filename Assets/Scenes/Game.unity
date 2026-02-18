@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &270180576 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6655315939940049163, guid: a0f1b16c4a127a647b3898bb48b2485d, type: 3}
+  m_PrefabInstance: {fileID: 1621408232}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 305d4eef011f8d9b6b94c59efddf2d4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SquareDamageZone
 --- !u!1 &1311407299
 GameObject:
   m_ObjectHideFlags: 0
@@ -304,6 +315,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5559752528008794937, guid: a0f1b16c4a127a647b3898bb48b2485d, type: 3}
+      propertyPath: _damageZone
+      value: 
+      objectReference: {fileID: 270180576}
     - target: {fileID: 7065797444469990109, guid: a0f1b16c4a127a647b3898bb48b2485d, type: 3}
       propertyPath: m_Name
       value: Tower
