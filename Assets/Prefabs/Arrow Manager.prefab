@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &8838919663083765726
+--- !u!1 &4787603310731058116
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,22 +8,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6993747070629991193}
-  - component: {fileID: 3089816031510973826}
+  - component: {fileID: 695027899048444450}
+  - component: {fileID: 5958074537102930259}
   m_Layer: 0
-  m_Name: BulletPool
+  m_Name: Arrow Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6993747070629991193
+--- !u!4 &695027899048444450
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8838919663083765726}
+  m_GameObject: {fileID: 4787603310731058116}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -32,17 +32,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3089816031510973826
+--- !u!114 &5958074537102930259
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8838919663083765726}
+  m_GameObject: {fileID: 4787603310731058116}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e69d7ee1f5645a04ab0c2f9316329578, type: 3}
+  m_Script: {fileID: 11500000, guid: e07bf273f13b636119d926ddc02df634, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletPool
-  bulletPrefab: {fileID: 8419476716534926051, guid: 35449b1724041484696fce97ffdbae43, type: 3}
-  poolSize: 50
+  m_EditorClassIdentifier: Assembly-CSharp::ArrowManager
+  _arrowSprite: {fileID: 8158629706678196603, guid: 5c7e1b7090949c7018aa6598e33009b9, type: 3}
+  _baseArrowMaterial: {fileID: 2100000, guid: 2f1a0e8371e032a8cb10c67aade55a69, type: 2}
+  _arrowSpeed: 50
+  _arrowLifetime: 5
+  _hitRadius: 0.5
+  _spriteRotationOffset: -45

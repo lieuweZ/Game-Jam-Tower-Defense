@@ -137,16 +137,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af738e200aeaeb24da0101b57fde7fc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CentralTower
-  _damage: 10
-  _attackRange: 8
-  _timeBetweenAttacks: 0.2
-  _rotationSpeed: 250
-  _adjustRotate: -45
-  _towerSprite: {fileID: 0}
-  _firePoint: {fileID: 0}
-  _enemyLayer:
-    serializedVersion: 2
-    m_Bits: 0
+  _damage: 1
+  _attackRange: 13
+  _fireRate: 10
+  _towerSprite: {fileID: 1209077122432042107}
+  _firePoint: {fileID: 3294438288891448795}
 --- !u!1 &8679957253434313355
 GameObject:
   m_ObjectHideFlags: 0
