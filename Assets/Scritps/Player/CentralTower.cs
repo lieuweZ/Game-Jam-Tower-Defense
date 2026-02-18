@@ -34,8 +34,8 @@ public class CentralTower : MonoBehaviour
     private bool _isDead;
     private float _displayedHealth;
     private float _flashTimer;
-    private SpriteRenderer _spriteRenderer;
-    private Color _originalColor;
+    private Image _healthBarFill;
+    private Color _originalFillColor;
 
     private void Start()
     {
@@ -46,10 +46,9 @@ public class CentralTower : MonoBehaviour
         _healthBar.value = CurrentHealth;
         _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
 
-        _spriteRenderer = _towerSprite.GetComponent<SpriteRenderer>();
-
-        if (_spriteRenderer != null)
-            _originalColor = _spriteRenderer.color;
+        _healthBarFill = _healthBar.fillRect.GetComponent<Image>();
+        if (_healthBarFill != null)
+            _originalFillColor = _healthBarFill.color;
 
         if (_damageZone != null)
             _damageZone.OnEnemyKilled += OnEnemyReachedZone;
@@ -74,8 +73,8 @@ public class CentralTower : MonoBehaviour
         _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
 
         _flashTimer = _flashDuration;
-        if (_spriteRenderer != null)
-            _spriteRenderer.color = Color.white;
+        if (_healthBarFill != null)
+            _healthBarFill.color = Color.white;
 
         OnDamaged?.Invoke();
 
@@ -94,8 +93,8 @@ public class CentralTower : MonoBehaviour
         if (_flashTimer > 0f)
         {
             _flashTimer -= Time.deltaTime;
-            if (_flashTimer <= 0f && _spriteRenderer != null)
-                _spriteRenderer.color = _originalColor;
+            if (_flashTimer <= 0f && _healthBarFill != null)
+                _healthBarFill.color = _originalFillColor;
         }
 
         if (_isDead) return;
