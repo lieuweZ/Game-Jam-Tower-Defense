@@ -137,3 +137,6 @@ MonoBehaviour:
   _delayBetweenWaves: 0
   _wiggleInterval: 0.25
   _wiggleAmount: 12
+  _damageZones:
+  - Center: {x: 0, y: 0}
+    Size: 5
