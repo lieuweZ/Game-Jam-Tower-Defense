@@ -48,7 +48,7 @@ MonoBehaviour:
   _baseEnemyMaterial: {fileID: 2100000, guid: 2f1a0e8371e032a8cb10c67aade55a69, type: 2}
   _waves:
   - TotalEnemies: 1
-    Duration: 1
+    Duration: 3
     _enemies:
     - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
   - TotalEnemies: 10
@@ -162,6 +162,6 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
     - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
   _spawnDistance: 1
-  _delayBetweenWaves: 0
+  _delayBetweenWaves: 1
   _wiggleInterval: 0.25
   _wiggleAmount: 12
