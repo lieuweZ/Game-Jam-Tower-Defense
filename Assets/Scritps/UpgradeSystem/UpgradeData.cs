@@ -18,7 +18,7 @@ public static class UpgradeData
             upgradeName = "TowerFireRate",
             type = UpgradeType.Tower,
             maxLevel = 10,
-            costs = new[] { 20, 40, 60, 80, 100, 130, 160, 200, 250, 300 },
+            costs = new[] { 100, 200, 400, 800, 1600, 3200, 6400, 12800, 25600, 51200},
             fireRateAdd = 2f    
         },
         ["Heal"] = new UpgradeDefinition
