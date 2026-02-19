@@ -27,6 +27,7 @@ public class CentralTower : MonoBehaviour
     [SerializeField] private float _flashDuration = 0.1f;
 
     public int CurrentHealth { get; private set; }
+    public int MaxHealth => _maxHealth;
     public event Action OnDamaged;
     public event Action OnDeath;
 
@@ -104,6 +105,21 @@ public class CentralTower : MonoBehaviour
             _healthBar.maxValue = _maxHealth;
             _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
         }
+
+        if (upgrade.type == UpgradeType.Heal)
+        {
+            CurrentHealth = Mathf.Min(CurrentHealth + upgrade.healthAdd, _maxHealth);
+            _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
+            Debug.Log($"Healed! Health: {CurrentHealth} / {_maxHealth}");
+        }
+    }
+
+    public void Heal(int amount)
+    {
+        if (_isDead || amount <= 0) return;
+
+        CurrentHealth = Mathf.Min(CurrentHealth + amount, _maxHealth);
+        _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
     }
 
     private void OnEnemyReachedZone(EnemySettings enemy)
