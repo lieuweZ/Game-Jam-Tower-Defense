@@ -6,6 +6,8 @@ public class UpgradePanel : MonoBehaviour
 
     [SerializeField] private GameObject _panel;
 
+    public bool IsActive => _panel != null && _panel.activeSelf;
+
     private void Awake()
     {
         Instance = this;

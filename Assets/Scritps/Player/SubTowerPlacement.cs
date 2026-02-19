@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using System.Collections.Generic;
 
 public class SubTowerPlacement : MonoBehaviour
@@ -18,6 +19,9 @@ public class SubTowerPlacement : MonoBehaviour
     [Header("Highlight")]
     [SerializeField] private Color _highlightColor = new Color(1f, 1f, 1f, 0.5f);
     [SerializeField] private Color _invalidColor = new Color(1f, 0f, 0f, 0.5f);
+
+    [Header("Cost")]
+    [SerializeField] private int _placementCost = 50;
 
     private readonly HashSet<Vector2Int> _occupiedCells = new HashSet<Vector2Int>();
     private GameObject _highlightObject;
@@ -40,7 +44,7 @@ public class SubTowerPlacement : MonoBehaviour
         if (_tileGrid != null)
         {
             _gridSize = new Vector2Int(_tileGrid.Width, _tileGrid.Height);
-            _tileSize = _tileGrid.TileSize;
+            _tileSize = _tileGrid.TileSize; 
             _gridOrigin = _tileGrid.GridOrigin;
         }
 
@@ -142,9 +146,26 @@ public class SubTowerPlacement : MonoBehaviour
         }
     }
 
+    private bool IsPointerOverUI()
+    {
+        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+    }
+
     private void TryPlaceTowerAtHoveredCell()
     {
+        // Don't place if mouse is over UI
+        if (IsPointerOverUI())
+        {
+            return;
+        }
+
         if (!_isHoverValid || _towerPrefab == null)
+        {
+            return;
+        }
+
+        // Check if player can afford the tower
+        if (CurrencyManager.Instance == null || !CurrencyManager.Instance.SpendCoins(_placementCost))
         {
             return;
         }
