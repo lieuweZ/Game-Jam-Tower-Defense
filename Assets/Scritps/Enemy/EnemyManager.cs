@@ -301,6 +301,17 @@ public class EnemyManager : MonoBehaviour
             {
                 enableInstancing = true
             };
+            
+            // Gebruik Overlay render queue (4000) om zeker boven alle sprites te renderen
+            // Sprite Transparent queue is 3000, we gaan naar 4000 (Overlay)
+            mat.renderQueue = 4000;
+            
+            // Zet render type naar Transparent voor correcte blending
+            mat.SetOverrideTag("RenderType", "Transparent");
+            
+            // Disable ZWrite en gebruik ZTest LEqual voor correcte transparantie
+            mat.SetInt("_ZWrite", 0);
+            mat.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
 
             _cachedScales[i] = new Vector3(1f, 1f, 1f);
 
@@ -416,7 +427,7 @@ public class EnemyManager : MonoBehaviour
             matrix.m20 = 0f;
             matrix.m21 = 0f;
             matrix.m22 = 1f;
-            matrix.m23 = 0f;
+            matrix.m23 = 0f; // Z-positie op 0 (zelfde als decoraties, render queue bepaalt volgorde)
 
             matrix.m30 = 0f;
             matrix.m31 = 0f;
@@ -451,11 +462,13 @@ public class EnemyManager : MonoBehaviour
             Mesh mesh = _meshesByIndex[typeIndex];
             Matrix4x4[][] typeMatrices = _batchedMatrices[typeIndex];
 
+            // Render op layer 0 (default) met subMeshIndex 0 en camera null (alle cameras)
+            // en gebruik layer = 0 (default layer)
             for (int batchIndex = 0; batchIndex < totalBatches; batchIndex++)
-                Graphics.DrawMeshInstanced(mesh, 0, mat, typeMatrices[batchIndex], BATCH_SIZE);
+                Graphics.DrawMeshInstanced(mesh, 0, mat, typeMatrices[batchIndex], BATCH_SIZE, null, UnityEngine.Rendering.ShadowCastingMode.Off, false, 0);
 
             if (lastBatchCount > 0)
-                Graphics.DrawMeshInstanced(mesh, 0, mat, typeMatrices[totalBatches], lastBatchCount);
+                Graphics.DrawMeshInstanced(mesh, 0, mat, typeMatrices[totalBatches], lastBatchCount, null, UnityEngine.Rendering.ShadowCastingMode.Off, false, 0);
         }
     }
 
