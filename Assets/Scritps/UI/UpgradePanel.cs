@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UpgradePanel : MonoBehaviour
 {
     public static UpgradePanel Instance { get; private set; }
 
     [SerializeField] private GameObject _panel;
+    [SerializeField] private Button _toggleButton;
 
     public bool IsActive => _panel != null && _panel.activeSelf;
 
@@ -12,6 +14,9 @@ public class UpgradePanel : MonoBehaviour
     {
         Instance = this;
         _panel.SetActive(false);
+
+        if (_toggleButton != null)
+            _toggleButton.onClick.AddListener(Toggle);
     }
 
     public void Show()
