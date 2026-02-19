@@ -21,13 +21,17 @@ public class SubTowerPlacement : MonoBehaviour
     [SerializeField] private Color _invalidColor = new Color(1f, 0f, 0f, 0.5f);
 
     [Header("Cost")]
-    [SerializeField] private int _placementCost = 50;
+    [SerializeField] private int _basePlacementCost = 50;
+    [SerializeField] private float _costMultiplier = 1.1f;
 
     private readonly HashSet<Vector2Int> _occupiedCells = new HashSet<Vector2Int>();
     private GameObject _highlightObject;
     private Renderer _highlightRenderer;
     private Vector2Int _currentHoverCell = new Vector2Int(-1, -1);
     private bool _isHoverValid = false;
+    private int _towersPlaced = 0;
+
+    public int CurrentPlacementCost => Mathf.RoundToInt(_basePlacementCost * Mathf.Pow(_costMultiplier, _towersPlaced));
 
     private void Awake()
     {
@@ -165,13 +169,16 @@ public class SubTowerPlacement : MonoBehaviour
         }
 
         // Check if player can afford the tower
-        if (CurrencyManager.Instance == null || !CurrencyManager.Instance.SpendCoins(_placementCost))
+        int cost = CurrentPlacementCost;
+        if (CurrencyManager.Instance == null || !CurrencyManager.Instance.SpendCoins(cost))
         {
             return;
         }
 
         if (_occupiedCells.Add(_currentHoverCell))
         {
+            _towersPlaced++;
+
             RemoveDecorationsAtCell(_currentHoverCell);
             
             Vector3 towerPosition = CellToWorld(_currentHoverCell);
@@ -198,6 +205,7 @@ public class SubTowerPlacement : MonoBehaviour
             subTower.OnDeath += () => OnSubTowerDestroyed(_currentHoverCell);
             
             _isHoverValid = false;
+
         }
     }
 
