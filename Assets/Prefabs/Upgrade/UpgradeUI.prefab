@@ -1,5 +1,86 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2925514560666332862
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6403147803887919837}
+  - component: {fileID: 8317310347299381116}
+  - component: {fileID: 2125121642900021927}
+  m_Layer: 5
+  m_Name: Text (Legacy)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6403147803887919837
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2925514560666332862}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1749039626018166792}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8317310347299381116
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2925514560666332862}
+  m_CullTransparentMesh: 1
+--- !u!114 &2125121642900021927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2925514560666332862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 6c1a3cb70421262828fd8f18dff48bb0, type: 3}
+    m_FontSize: 26
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 2
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'Upgrade FireRate
+
+    (1/5) 20 diamonds'
 --- !u!1 &4336213274866499773
 GameObject:
   m_ObjectHideFlags: 0
@@ -105,6 +186,168 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &7986906524403801523
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1391436691583279448}
+  - component: {fileID: 6218642309242923588}
+  - component: {fileID: 7748152322150647221}
+  m_Layer: 5
+  m_Name: Text (Legacy)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1391436691583279448
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7986906524403801523}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3726757925186465840}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6218642309242923588
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7986906524403801523}
+  m_CullTransparentMesh: 1
+--- !u!114 &7748152322150647221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7986906524403801523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 6c1a3cb70421262828fd8f18dff48bb0, type: 3}
+    m_FontSize: 26
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 2
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'Upgrade FireRate
+
+    (1/5) 20 diamonds'
+--- !u!1 &8496786395355267910
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3991566261030509289}
+  - component: {fileID: 2185257470292260712}
+  - component: {fileID: 5431260096914801368}
+  m_Layer: 5
+  m_Name: Text (Legacy)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3991566261030509289
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8496786395355267910}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6583148292769990908}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2185257470292260712
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8496786395355267910}
+  m_CullTransparentMesh: 1
+--- !u!114 &5431260096914801368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8496786395355267910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 6c1a3cb70421262828fd8f18dff48bb0, type: 3}
+    m_FontSize: 26
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 2
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'Upgrade FireRate
+
+    (1/5) 20 diamonds'
 --- !u!1 &8757106588052105947
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,7 +501,7 @@ PrefabInstance:
     - target: {fileID: 195405768126135355, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
       propertyPath: _buttonText
       value: 
-      objectReference: {fileID: 5026441480404939702}
+      objectReference: {fileID: 0}
     - target: {fileID: 647910733541737587, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -374,17 +617,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
---- !u!114 &5026441480404939702 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5341836864667963568, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
-  m_PrefabInstance: {fileID: 1144905748443947782}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &7854053810306271705 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7141778709015833311, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
@@ -413,6 +645,14 @@ PrefabInstance:
     - target: {fileID: 1296856273435349851, guid: 3fa1c2911df656946bfa0a404768cdc0, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244289835994323459, guid: 3fa1c2911df656946bfa0a404768cdc0, type: 3}
+      propertyPath: _buttonText
+      value: 
+      objectReference: {fileID: 7748152322150647221}
+    - target: {fileID: 2244289835994323459, guid: 3fa1c2911df656946bfa0a404768cdc0, type: 3}
+      propertyPath: _upgradeName
+      value: TowerHealth
       objectReference: {fileID: 0}
     - target: {fileID: 2741833804513942511, guid: 3fa1c2911df656946bfa0a404768cdc0, type: 3}
       propertyPath: m_Pivot.x
@@ -515,8 +755,12 @@ PrefabInstance:
       value: Extra HP Button
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4836440502835450117, guid: 3fa1c2911df656946bfa0a404768cdc0, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2741833804513942511, guid: 3fa1c2911df656946bfa0a404768cdc0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1391436691583279448}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3fa1c2911df656946bfa0a404768cdc0, type: 3}
 --- !u!224 &3726757925186465840 stripped
@@ -803,7 +1047,11 @@ PrefabInstance:
     - target: {fileID: 195405768126135355, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
       propertyPath: _buttonText
       value: 
-      objectReference: {fileID: 3565553426382053991}
+      objectReference: {fileID: 2125121642900021927}
+    - target: {fileID: 195405768126135355, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
+      propertyPath: _upgradeName
+      value: TowerFireRate
+      objectReference: {fileID: 0}
     - target: {fileID: 647910733541737587, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -915,8 +1163,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8039734292990452911, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7141778709015833311, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6403147803887919837}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
 --- !u!224 &1749039626018166792 stripped
@@ -924,17 +1176,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7141778709015833311, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
   m_PrefabInstance: {fileID: 8888249277587075799}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3565553426382053991 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5341836864667963568, guid: 24d7eea09d1eda4488d60347249db0df, type: 3}
-  m_PrefabInstance: {fileID: 8888249277587075799}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &9119945897338371720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -959,6 +1200,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2082113152344143768, guid: 26fb90d805811c94cb9474ca39c9ba10, type: 3}
+      propertyPath: _buttonText
+      value: 
+      objectReference: {fileID: 5431260096914801368}
     - target: {fileID: 2723697040719885940, guid: 26fb90d805811c94cb9474ca39c9ba10, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1060,8 +1305,12 @@ PrefabInstance:
       value: Heal Button
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4674184823982767262, guid: 26fb90d805811c94cb9474ca39c9ba10, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2723697040719885940, guid: 26fb90d805811c94cb9474ca39c9ba10, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3991566261030509289}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 26fb90d805811c94cb9474ca39c9ba10, type: 3}
 --- !u!224 &6583148292769990908 stripped
