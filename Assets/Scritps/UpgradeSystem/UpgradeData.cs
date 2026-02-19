@@ -19,7 +19,7 @@ public static class UpgradeData
             type = UpgradeType.Tower,
             maxLevel = 10,
             costs = new[] { 20, 40, 60, 80, 100, 130, 160, 200, 250, 300 },
-            fireRateAdd = 2f
+            fireRateAdd = 2f    
         },
         ["Heal"] = new UpgradeDefinition
         {
