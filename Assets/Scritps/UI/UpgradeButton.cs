@@ -34,7 +34,7 @@ public class UpgradeButton : MonoBehaviour
 
         string displayName = _upgradeName.Replace("Tower", "");
 
-        _buttonText.text = $"Upgrade {displayName}\n{currentLevel}/{_upgrade.maxLevel} level {cost} diamonds";
+        _buttonText.text = $"{currentLevel}/{_upgrade.maxLevel} Upgrade {displayName}\n{cost} diamonds";
     }
 
     public void OnUpgradeButtonPressed()

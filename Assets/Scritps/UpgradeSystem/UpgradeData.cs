@@ -9,7 +9,7 @@ public static class UpgradeData
             upgradeName = "TowerHealth",
             type = UpgradeType.TowerHealth,
             maxLevel = 5,
-            costs = new[] { 10, 20, 30, 40, 50 },
+            costs = new[] { 100, 200, 300, 400, 500 },
             healthAdd = 25
         },
         ["TowerFireRate"] = new UpgradeDefinition

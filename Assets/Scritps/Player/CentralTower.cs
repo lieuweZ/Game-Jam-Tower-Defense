@@ -47,6 +47,20 @@ public class CentralTower : MonoBehaviour
     private void Start()
     {
         SubscribeToUpgrades();
+
+        CurrentHealth = _maxHealth;
+        _displayedHealth = CurrentHealth;
+
+        _healthBar.maxValue = _maxHealth;
+        _healthBar.value = CurrentHealth;
+        _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
+
+        _healthBarFill = _healthBar.fillRect.GetComponent<Image>();
+        if (_healthBarFill != null)
+            _originalFillColor = _healthBarFill.color;
+
+        if (_damageZone != null)
+            _damageZone.OnEnemyKilled += OnEnemyReachedZone;
     }
 
     private void SubscribeToUpgrades()
@@ -68,6 +82,12 @@ public class CentralTower : MonoBehaviour
         _subscribedToUpgrades = false;
     }
 
+    private void OnDestroy()
+    {
+        if (_damageZone != null)
+            _damageZone.OnEnemyKilled -= OnEnemyReachedZone;
+    }
+
     private void HandleUpgrade(UpgradeDefinition upgrade, int level)
     {
         if (upgrade.type == UpgradeType.Tower)
@@ -76,29 +96,14 @@ public class CentralTower : MonoBehaviour
             _damage += (int)upgrade.damageAdd;
             Debug.Log($"Upgrade applied! FireRate: {_fireRate}, Damage: {_damage}");
         }
-    }
 
-    private void Start()
-    {
-        CurrentHealth = _maxHealth;
-        _displayedHealth = CurrentHealth;
-
-        _healthBar.maxValue = _maxHealth;
-        _healthBar.value = CurrentHealth;
-        _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
-
-        _healthBarFill = _healthBar.fillRect.GetComponent<Image>();
-        if (_healthBarFill != null)
-            _originalFillColor = _healthBarFill.color;
-
-        if (_damageZone != null)
-            _damageZone.OnEnemyKilled += OnEnemyReachedZone;
-    }
-
-    private void OnDestroy()
-    {
-        if (_damageZone != null)
-            _damageZone.OnEnemyKilled -= OnEnemyReachedZone;
+        if (upgrade.type == UpgradeType.TowerHealth)
+        {
+            _maxHealth += upgrade.healthAdd;
+            CurrentHealth += upgrade.healthAdd;
+            _healthBar.maxValue = _maxHealth;
+            _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
+        }
     }
 
     private void OnEnemyReachedZone(EnemySettings enemy)
@@ -130,7 +135,6 @@ public class CentralTower : MonoBehaviour
     {
         SubscribeToUpgrades();
 
-        // Press Enter to toggle upgrade panel
         if (Keyboard.current != null && 
             (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame))
         {
