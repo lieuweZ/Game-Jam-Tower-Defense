@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
+    [SerializeField]
     private CentralTower _centralTower;
+    [SerializeField]
     private EnemyManager _enemyManager;
-    private GameObject _gameOverPanel;
-    private GameObject _winPanel;
+
+    public GameObject _gameOverPanel;
+
+    public GameObject _winPanel;
 
     private void OnEnable()
     {
