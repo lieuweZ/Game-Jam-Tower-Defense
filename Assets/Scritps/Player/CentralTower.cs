@@ -6,7 +6,7 @@ public class CentralTower : MonoBehaviour
     [Header("Attack Stats")]
     [SerializeField] private int _damage = 10;
     [SerializeField] private float _attackRange = 8f;
-    [SerializeField] private float _fireRate = 5f;
+    [SerializeField] private float _fireRate = 10f;
 
     [Header("References")]
     [SerializeField] private Transform _towerSprite;
@@ -14,17 +14,35 @@ public class CentralTower : MonoBehaviour
 
     private float _fireTimer;
     private int _nextTargetOffset;
+    private bool _subscribedToUpgrades;
 
     private void OnEnable()
     {
+        SubscribeToUpgrades();
+    }
+
+    private void Start()
+    {
+        SubscribeToUpgrades();
+    }
+
+    private void SubscribeToUpgrades()
+    {
+        if (_subscribedToUpgrades) return;
+
         if (UpgradeManager.Instance != null)
+        {
             UpgradeManager.Instance.OnUpgradePurchased += HandleUpgrade;
+            _subscribedToUpgrades = true;
+            Debug.Log("CentralTower subscribed to upgrades");
+        }
     }
 
     private void OnDisable()
     {
         if (UpgradeManager.Instance != null)
             UpgradeManager.Instance.OnUpgradePurchased -= HandleUpgrade;
+        _subscribedToUpgrades = false;
     }
 
     private void HandleUpgrade(UpgradeDefinition upgrade, int level)
@@ -33,11 +51,14 @@ public class CentralTower : MonoBehaviour
         {
             _fireRate += upgrade.fireRateAdd;
             _damage += (int)upgrade.damageAdd;
+            Debug.Log($"Upgrade applied! FireRate: {_fireRate}, Damage: {_damage}");
         }
     }
 
     private void Update()
     {
+        SubscribeToUpgrades();
+
         // Press Enter to toggle upgrade panel
         if (Keyboard.current != null && 
             (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame))

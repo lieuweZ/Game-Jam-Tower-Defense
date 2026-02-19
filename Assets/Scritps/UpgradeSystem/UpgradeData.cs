@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-public static class UpgradeDatabase
+public static class UpgradeData
 {
     public static readonly Dictionary<string, UpgradeDefinition> Upgrades = new()
     {
@@ -24,9 +24,9 @@ public static class UpgradeDatabase
         {
             upgradeName = "TowerFireRate",
             type = UpgradeType.Tower,
-            maxLevel = 5,
-            costs = new[] { 20, 40, 60, 80, 100 },
-            fireRateAdd = 0.05f
+            maxLevel = 10,
+            costs = new[] { 20, 40, 60, 80, 100, 130, 160, 200, 250, 300 },
+            fireRateAdd = 2f
         }
     };
 }

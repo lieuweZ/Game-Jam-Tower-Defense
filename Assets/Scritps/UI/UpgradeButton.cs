@@ -14,7 +14,7 @@ public class UpgradeButton : MonoBehaviour
     {
         _button.onClick.AddListener(OnUpgradeButtonPressed);
 
-        if (UpgradeDatabase.Upgrades.TryGetValue(_upgradeName, out _upgrade))
+        if (UpgradeData.Upgrades.TryGetValue(_upgradeName, out _upgrade))
         {
             UpdateButtonText();
         }
