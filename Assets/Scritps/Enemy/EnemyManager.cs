@@ -112,6 +112,7 @@ public class EnemyManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        Time.timeScale = 1f;
         Instance = this;
     }
 
@@ -302,14 +303,14 @@ public class EnemyManager : MonoBehaviour
             {
                 enableInstancing = true
             };
-            
+
             // Gebruik Overlay render queue (4000) om zeker boven alle sprites te renderen
             // Sprite Transparent queue is 3000, we gaan naar 4000 (Overlay)
             mat.renderQueue = 4000;
-            
+
             // Zet render type naar Transparent voor correcte blending
             mat.SetOverrideTag("RenderType", "Transparent");
-            
+
             // Disable ZWrite en gebruik ZTest LEqual voor correcte transparantie
             mat.SetInt("_ZWrite", 0);
             mat.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.LessEqual);
