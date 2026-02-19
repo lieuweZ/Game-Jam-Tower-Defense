@@ -49,7 +49,38 @@ public class SubTowerPlacement : MonoBehaviour
             _towerParent = transform;
         }
 
+        // Markeer de centrale tiles als bezet (waar CentralTower staat)
+        BlockCentralTowerCells();
+
         CreateHighlight();
+    }
+    
+    private void OnSubTowerDestroyed(Vector2Int cell)
+    {
+        // Maak de cel weer beschikbaar voor nieuwe placement
+        _occupiedCells.Remove(cell);
+        Debug.Log($"Cell {cell} is now available for placement again");
+    }
+    
+    private void BlockCentralTowerCells()
+    {
+        // Blokkeer de centrale tiles waar de CentralTower staat
+        int halfWidth = _gridSize.x / 2;
+        int halfHeight = _gridSize.y / 2;
+        
+        if (_gridSize.x % 2 == 0) // Even grid
+        {
+            // Blokkeer de centrale 2x2 tiles
+            _occupiedCells.Add(new Vector2Int(halfWidth - 1, halfHeight - 1));
+            _occupiedCells.Add(new Vector2Int(halfWidth, halfHeight - 1));
+            _occupiedCells.Add(new Vector2Int(halfWidth - 1, halfHeight));
+            _occupiedCells.Add(new Vector2Int(halfWidth, halfHeight));
+        }
+        else // Oneven grid
+        {
+            // Blokkeer de centrale tile
+            _occupiedCells.Add(new Vector2Int(halfWidth, halfHeight));
+        }
     }
 
     private void Update()
@@ -126,10 +157,14 @@ public class SubTowerPlacement : MonoBehaviour
             GameObject tower = Instantiate(_towerPrefab, towerPosition, Quaternion.identity, _towerParent);
             
             // Zorg dat de toren een SubTower component heeft
-            if (tower.GetComponent<SubTower>() == null)
+            SubTower subTower = tower.GetComponent<SubTower>();
+            if (subTower == null)
             {
-                tower.AddComponent<SubTower>();
+                subTower = tower.AddComponent<SubTower>();
             }
+            
+            // Initialiseer de toren met automatische referenties
+            subTower.Initialize(towerPosition, _tileSize, _currentHoverCell);
             
             // Zorg dat de toren boven decoraties wordt gerenderd
             SpriteRenderer[] renderers = tower.GetComponentsInChildren<SpriteRenderer>();
@@ -137,6 +172,9 @@ public class SubTowerPlacement : MonoBehaviour
             {
                 renderer.sortingOrder = 2;
             }
+            
+            // Subscribe op het OnDeath event om de cel weer vrij te maken
+            subTower.OnDeath += () => OnSubTowerDestroyed(_currentHoverCell);
             
             _isHoverValid = false;
         }
@@ -179,10 +217,12 @@ public class SubTowerPlacement : MonoBehaviour
 
     private bool TryWorldToCell(Vector3 worldPosition, out Vector2Int cell)
     {
+        // Converteer world positie naar grid cel index
+        // GridOrigin is de positie van cel (0,0)
         Vector2 local = new Vector2(worldPosition.x - _gridOrigin.x, worldPosition.y - _gridOrigin.y);
 
-        int x = Mathf.RoundToInt(local.x / _tileSize);
-        int y = Mathf.RoundToInt(local.y / _tileSize);
+        int x = Mathf.FloorToInt(local.x / _tileSize);
+        int y = Mathf.FloorToInt(local.y / _tileSize);
 
         cell = new Vector2Int(x, y);
         return x >= 0 && x < _gridSize.x && y >= 0 && y < _gridSize.y;

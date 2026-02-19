@@ -20,7 +20,11 @@ public class TileGrid : MonoBehaviour
     public int Width => _width;
     public int Height => _height;
     public float TileSize => _tileSize;
-    public Vector2 GridOrigin => Vector2.zero;
+    // GridOrigin is de linkeronderhoek van de grid (voor gecentreerde grid)
+    public Vector2 GridOrigin => new Vector2(
+        -(_width * _tileSize) / 2f + _tileSize / 2f,
+        -(_height * _tileSize) / 2f + _tileSize / 2f
+    );
 
     private void Start()
     {
@@ -32,48 +36,45 @@ public class TileGrid : MonoBehaviour
         }
 
         GenerateGrid();
-        Decoration.PlaceDecorations(_decorations, _width, _height, _tileSize, this.transform);
+        
+        // Bereken dezelfde offset voor decoraties
+        float offsetX = -(_width * _tileSize) / 2f + _tileSize / 2f;
+        float offsetY = -(_height * _tileSize) / 2f + _tileSize / 2f;
+        Vector2 gridOffset = new Vector2(offsetX, offsetY);
+        
+        Decoration.PlaceDecorations(_decorations, _width, _height, _tileSize, this.transform, gridOffset);
     }
 
     private void GenerateGrid()
     {
-        // Een normale grid bestaat uit 4 kwadranten (2x2)
-        // Elk kwadrant bevat een gelijk deel van de totale grid
-        int halfWidth = _width / 2;
-        int halfHeight = _height / 2;
+        // Bereken de offset om de grid te centreren rond (0,0)
+        float offsetX = -(_width * _tileSize) / 2f + _tileSize / 2f;
+        float offsetY = -(_height * _tileSize) / 2f + _tileSize / 2f;
 
-        // Loop over 4 kwadranten (2x2 raster)
-        for (int gridX = 0; gridX < 2; gridX++)
+        // Loop over de hele grid
+        for (int x = 0; x < _width; x++)
         {
-            for (int gridY = 0; gridY < 2; gridY++)
+            for (int y = 0; y < _height; y++)
             {
-                int xOffset = gridX * halfWidth;
-                int yOffset = gridY * halfHeight;
+                // Bereken de positie gecentreerd rond (0,0)
+                Vector3 spawnPosition = new Vector3(
+                    x * _tileSize + offsetX,
+                    y * _tileSize + offsetY,
+                    0
+                );
 
-                for (int x = 0; x < halfWidth; x++)
-                {
-                    for (int y = 0; y < halfHeight; y++)
-                    {
-                        // Plaats alleen ground tiles
-                        Vector3 spawnPosition = new Vector3(
-                            (x + xOffset) * _tileSize,
-                            (y + yOffset) * _tileSize,
-                            0
-                        );
+                Tile spawnedTile = Instantiate(
+                    _groundTile,
+                    spawnPosition,
+                    Quaternion.identity,
+                    this.transform  // Zet als child van TileGrid
+                );
 
-                        Tile spawnedTile = Instantiate(
-                            _groundTile,
-                            spawnPosition,
-                            Quaternion.identity,
-                            this.transform  // Zet als child van TileGrid
-                        );
-
-                        spawnedTile.name = $"Grid{gridX}{gridY}_Tile_{x}_{y}";
-                    }
-                }
+                spawnedTile.name = $"Tile_{x}_{y}";
             }
         }
 
-        _cam.position = new Vector3(_width / 2f - 0.5f, _height / 2f - 0.5f, -10);
+        // Camera nu gecentreerd op (0,0)
+        _cam.position = new Vector3(0, 0, -10);
     }
 }
