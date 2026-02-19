@@ -6,7 +6,7 @@ public class UpgradeButton : MonoBehaviour
 {
     [SerializeField] private string _upgradeName;
     [SerializeField] private Button _button;
-    [SerializeField] private TextMeshProUGUI _buttonText;
+    [SerializeField] private Text _buttonText;
 
     private UpgradeDefinition _upgrade;
 
@@ -24,12 +24,12 @@ public class UpgradeButton : MonoBehaviour
     {
         if (_buttonText == null || _upgrade == null) return;
 
-        int currentLevel = UpgradeManager.Instance != null 
-            ? UpgradeManager.Instance.GetLevel(_upgrade) 
+        int currentLevel = UpgradeManager.Instance != null
+            ? UpgradeManager.Instance.GetLevel(_upgrade)
             : 0;
 
-        int cost = currentLevel < _upgrade.costs.Length 
-            ? _upgrade.costs[currentLevel] 
+        int cost = currentLevel < _upgrade.costs.Length
+            ? _upgrade.costs[currentLevel]
             : 0;
 
         string displayName = _upgradeName.Replace("Tower", "");
@@ -46,4 +46,4 @@ public class UpgradeButton : MonoBehaviour
         UpgradeManager.Instance.BuyUpgrade(_upgrade);
         UpdateButtonText();
     }
-}   
+}
