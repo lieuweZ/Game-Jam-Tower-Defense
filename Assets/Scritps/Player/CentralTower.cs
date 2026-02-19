@@ -1,3 +1,4 @@
+
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -143,6 +144,7 @@ public class CentralTower : MonoBehaviour
         if (CurrentHealth <= 0)
         {
             _isDead = true;
+            Debug.Log("Tower died, invoking OnDeath");
             OnDeath?.Invoke();
         }
     }

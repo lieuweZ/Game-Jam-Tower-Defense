@@ -4,6 +4,7 @@ public class ArrowManager : MonoBehaviour
 {
     public static ArrowManager Instance { get; private set; }
 
+    [SerializeField] private AudioClip _arrowShootSound;
     [SerializeField] private Sprite _arrowSprite;
     [SerializeField] private Material _baseArrowMaterial;
     [SerializeField] private float _arrowSpeed = 20f;
@@ -20,6 +21,8 @@ public class ArrowManager : MonoBehaviour
     private Material _arrowMaterial;
     private Mesh _arrowMesh;
 
+    private AudioSource _audioSource;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -28,6 +31,8 @@ public class ArrowManager : MonoBehaviour
             return;
         }
         Instance = this;
+
+        _audioSource = GetComponent<AudioSource>();
     }
 
     private void Start()
@@ -94,6 +99,11 @@ public class ArrowManager : MonoBehaviour
         arrow.TargetEnemyIndex = targetEnemyIndex;
         arrow.Damage = damage;
 
+        // Play arrow shoot sound
+        if (_arrowShootSound != null && _audioSource != null)
+        {
+            _audioSource.PlayOneShot(_arrowShootSound);
+        }
         _currentArrowCount++;
     }
 

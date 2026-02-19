@@ -55,13 +55,13 @@ public static class Decoration
         decorationObj.transform.position = new Vector3(
             x * tileSize + gridOffset.x,
             y * tileSize + gridOffset.y,
-            0f
+            -1f
         );
 
         // Voeg SpriteRenderer toe en stel sprite in
         SpriteRenderer renderer = decorationObj.AddComponent<SpriteRenderer>();
         renderer.sprite = decoration.sprite;
-        renderer.sortingOrder = 0; // Zelfde als tiles, zodat enemies (met hoge renderQueue) erboven renderen
+        renderer.sortingOrder = 0;
     }
     
     /// <summary>

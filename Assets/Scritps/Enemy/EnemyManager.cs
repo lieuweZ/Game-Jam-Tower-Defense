@@ -17,6 +17,7 @@ public class EnemyManager : MonoBehaviour
 
     public event Action<int> OnWaveStarted;
     public event Action<EnemySettings> OnEnemyDied;
+    public event Action OnAllWavesCompleted;
 
     private const int MAX_ENEMIES = 1000000;
     private EnemyData[] _enemies = new EnemyData[MAX_ENEMIES];
@@ -499,6 +500,12 @@ public class EnemyManager : MonoBehaviour
         if (_currentWaveIndex < _waves.Count - 1 && (allEnemiesSpawned || durationReached))
         {
             _isInDelayBetweenWaves = true;
+            return;
+        }
+
+        if (_currentWaveIndex == _waves.Count - 1 && allEnemiesSpawned && _currentEnemyCount == 0)
+        {
+            OnAllWavesCompleted?.Invoke();
             return;
         }
 
