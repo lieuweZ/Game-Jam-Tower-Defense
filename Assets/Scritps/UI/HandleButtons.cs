@@ -28,6 +28,7 @@ public class HandleButtons : MonoBehaviour
 
     private void OnClicked()
     {
+        Time.timeScale = 0f;
         SceneManager.LoadScene(_sceneName);
         Debug.Log("Button clicked" + _sceneName);
     }

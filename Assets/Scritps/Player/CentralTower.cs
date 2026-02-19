@@ -1,6 +1,7 @@
 
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class CentralTower : MonoBehaviour
@@ -8,7 +9,7 @@ public class CentralTower : MonoBehaviour
     [Header("Attack Stats")]
     [SerializeField] private int _damage = 10;
     [SerializeField] private float _attackRange = 8f;
-    [SerializeField] private float _fireRate = 5f;
+    [SerializeField] private float _fireRate = 10f;
 
     [Header("Health")]
     [SerializeField] private int _maxHealth = 100;
@@ -27,19 +28,28 @@ public class CentralTower : MonoBehaviour
     [SerializeField] private float _flashDuration = 0.1f;
 
     public int CurrentHealth { get; private set; }
+    public int MaxHealth => _maxHealth;
     public event Action OnDamaged;
     public event Action OnDeath;
 
     private float _fireTimer;
     private int _nextTargetOffset;
+    private bool _subscribedToUpgrades;
     private bool _isDead;
     private float _displayedHealth;
     private float _flashTimer;
     private Image _healthBarFill;
     private Color _originalFillColor;
 
+    private void OnEnable()
+    {
+        SubscribeToUpgrades();
+    }
+
     private void Start()
     {
+        SubscribeToUpgrades();
+
         CurrentHealth = _maxHealth;
         _displayedHealth = CurrentHealth;
 
@@ -55,10 +65,62 @@ public class CentralTower : MonoBehaviour
             _damageZone.OnEnemyKilled += OnEnemyReachedZone;
     }
 
+    private void SubscribeToUpgrades()
+    {
+        if (_subscribedToUpgrades) return;
+
+        if (UpgradeManager.Instance != null)
+        {
+            UpgradeManager.Instance.OnUpgradePurchased += HandleUpgrade;
+            _subscribedToUpgrades = true;
+            Debug.Log("CentralTower subscribed to upgrades");
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (UpgradeManager.Instance != null)
+            UpgradeManager.Instance.OnUpgradePurchased -= HandleUpgrade;
+        _subscribedToUpgrades = false;
+    }
+
     private void OnDestroy()
     {
         if (_damageZone != null)
             _damageZone.OnEnemyKilled -= OnEnemyReachedZone;
+    }
+
+    private void HandleUpgrade(UpgradeDefinition upgrade, int level)
+    {
+        if (upgrade.type == UpgradeType.Tower)
+        {
+            _fireRate += upgrade.fireRateAdd;
+            _damage += (int)upgrade.damageAdd;
+            Debug.Log($"Upgrade applied! FireRate: {_fireRate}, Damage: {_damage}");
+        }
+
+        if (upgrade.type == UpgradeType.TowerHealth)
+        {
+            _maxHealth += upgrade.healthAdd;
+            CurrentHealth += upgrade.healthAdd;
+            _healthBar.maxValue = _maxHealth;
+            _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
+        }
+
+        if (upgrade.type == UpgradeType.Heal)
+        {
+            CurrentHealth = Mathf.Min(CurrentHealth + upgrade.healthAdd, _maxHealth);
+            _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
+            Debug.Log($"Healed! Health: {CurrentHealth} / {_maxHealth}");
+        }
+    }
+
+    public void Heal(int amount)
+    {
+        if (_isDead || amount <= 0) return;
+
+        CurrentHealth = Mathf.Min(CurrentHealth + amount, _maxHealth);
+        _healthText.text = $"Health: {CurrentHealth} / {_maxHealth}";
     }
 
     private void OnEnemyReachedZone(EnemySettings enemy)
@@ -89,6 +151,15 @@ public class CentralTower : MonoBehaviour
 
     private void Update()
     {
+        SubscribeToUpgrades();
+
+        if (Keyboard.current != null && 
+            (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame))
+        {
+            if (UpgradePanel.Instance != null)
+                UpgradePanel.Instance.Toggle();
+        }
+
         _displayedHealth = Mathf.Lerp(_displayedHealth, CurrentHealth, Time.deltaTime * _healthBarLerpSpeed);
         _healthBar.value = _displayedHealth;
 
