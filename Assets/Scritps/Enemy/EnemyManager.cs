@@ -566,7 +566,9 @@ public class EnemyManager : MonoBehaviour
     private void KillEnemy(int arrayIndex)
     {
         _currentEnemyCount--;
-        OnEnemyDied?.Invoke(_allEnemySettings[_enemies[arrayIndex].SettingsIndex]);
+        EnemySettings settings = _allEnemySettings[_enemies[arrayIndex].SettingsIndex];
+        OnEnemyDied?.Invoke(settings);
+        CurrencyManager.Instance.AddCoins(settings.Worth);
 
         if (arrayIndex != _currentEnemyCount)
         {
