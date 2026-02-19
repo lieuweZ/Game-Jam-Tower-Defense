@@ -129,6 +129,38 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
     - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
     - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+  - TotalEnemies: 10000
+    Duration: 25
+    _enemies:
+    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
+    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
+    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
+    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
+    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+  - TotalEnemies: 10000
+    Duration: 15
+    _enemies:
+    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
+    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
+    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
+    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
+    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+  - TotalEnemies: 10000
+    Duration: 10
+    _enemies:
+    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
+    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
+    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
+    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
+    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
+  - TotalEnemies: 10000
+    Duration: 5
+    _enemies:
+    - {fileID: 11400000, guid: 60203406a36f28c31b3b33580e3defd3, type: 2}
+    - {fileID: 11400000, guid: 6e2a5c62c7699a69584aa778a1243880, type: 2}
+    - {fileID: 11400000, guid: 971e1945c9066b0b58514ed219d40284, type: 2}
+    - {fileID: 11400000, guid: 77ff1767ab3928171b55d71d26860e67, type: 2}
+    - {fileID: 11400000, guid: ff34222c0ed116e6e91670d00550e1c4, type: 2}
   _spawnDistance: 1
   _delayBetweenWaves: 0
   _wiggleInterval: 0.25
