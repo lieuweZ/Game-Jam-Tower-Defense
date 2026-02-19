@@ -177,11 +177,11 @@ PrefabInstance:
       objectReference: {fileID: 1311407303}
     - target: {fileID: 6339180804664076979, guid: d2bfd1861c745784ab5d1d678010ef91, type: 3}
       propertyPath: _width
-      value: 50
+      value: 62
       objectReference: {fileID: 0}
     - target: {fileID: 6339180804664076979, guid: d2bfd1861c745784ab5d1d678010ef91, type: 3}
       propertyPath: _height
-      value: 50
+      value: 34
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6173500717436977085, guid: d2bfd1861c745784ab5d1d678010ef91, type: 3}
