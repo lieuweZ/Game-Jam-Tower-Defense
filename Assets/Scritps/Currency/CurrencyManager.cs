@@ -28,13 +28,11 @@ public class CurrencyManager : MonoBehaviour
     {
         if (amount > currentCoins)
         {
-            Debug.Log($"Purchase failed! Need {amount} coins, but only have {currentCoins}");
             return false;
         }
 
         currentCoins -= amount;
         OnCurrencyChanged?.Invoke(currentCoins);
-        Debug.Log($"Spent {amount} coins. Current: {currentCoins}");
         return true;
     }
 
@@ -42,6 +40,5 @@ public class CurrencyManager : MonoBehaviour
     {
         currentCoins += amount;
         OnCurrencyChanged?.Invoke(currentCoins);
-        Debug.Log($"Added {amount} coins. Current: {currentCoins}");
     }
 }
