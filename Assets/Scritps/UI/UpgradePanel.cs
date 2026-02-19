@@ -8,6 +8,8 @@ public class UpgradePanel : MonoBehaviour
     [SerializeField] private GameObject _panel;
     [SerializeField] private Button _toggleButton;
 
+    private Text _buttonText;
+
     public bool IsActive => _panel != null && _panel.activeSelf;
 
     private void Awake()
@@ -17,16 +19,20 @@ public class UpgradePanel : MonoBehaviour
 
         if (_toggleButton != null)
             _toggleButton.onClick.AddListener(Toggle);
+
+        _buttonText = _toggleButton.GetComponentInChildren<Text>();
     }
 
     public void Show()
     {
         _panel.SetActive(true);
+        _buttonText.text = "Close Upgrades";
     }
 
     public void Hide()
     {
         _panel.SetActive(false);
+        _buttonText.text = "Upgrades";
     }
 
     public void Toggle()

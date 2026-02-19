@@ -1,10 +1,9 @@
 using UnityEngine;
-using TMPro;
 using UnityEngine.UI;
 
 public class CoinCountUI : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI coinText;
+    [SerializeField] private Text coinText;
     [SerializeField] private Image coinIcon;
     [SerializeField] private Sprite coinSprite;
 
@@ -41,7 +40,7 @@ public class CoinCountUI : MonoBehaviour
     {
         if (coinText != null)
         {
-            coinText.text = $"{amount}";
+            coinText.text = $"Diamonds:\n{amount}";
         }
         else
         {
