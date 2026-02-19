@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class CentralTower : MonoBehaviour
 {
@@ -14,8 +15,37 @@ public class CentralTower : MonoBehaviour
     private float _fireTimer;
     private int _nextTargetOffset;
 
+    private void OnEnable()
+    {
+        if (UpgradeManager.Instance != null)
+            UpgradeManager.Instance.OnUpgradePurchased += HandleUpgrade;
+    }
+
+    private void OnDisable()
+    {
+        if (UpgradeManager.Instance != null)
+            UpgradeManager.Instance.OnUpgradePurchased -= HandleUpgrade;
+    }
+
+    private void HandleUpgrade(UpgradeDefinition upgrade, int level)
+    {
+        if (upgrade.type == UpgradeType.Tower)
+        {
+            _fireRate += upgrade.fireRateAdd;
+            _damage += (int)upgrade.damageAdd;
+        }
+    }
+
     private void Update()
     {
+        // Press Enter to toggle upgrade panel
+        if (Keyboard.current != null && 
+            (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame))
+        {
+            if (UpgradePanel.Instance != null)
+                UpgradePanel.Instance.Toggle();
+        }
+
         EnemyData[] enemies = EnemyManager.Instance.ActiveEnemies;
         int enemyCount = EnemyManager.Instance.ActiveEnemyCount();
 
