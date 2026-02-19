@@ -24,6 +24,7 @@ public class UIManager : MonoBehaviour
 
     private void ShowGameOverPanel()
     {
+        Debug.Log("ShowGameOverPanel called");
         _gameOverPanel.SetActive(true);
         _winPanel.SetActive(false);
     }
