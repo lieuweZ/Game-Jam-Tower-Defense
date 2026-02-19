@@ -690,28 +690,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4864466786917078855, guid: b70404fd90d408bcfba892614a948a2e, type: 3}
   m_PrefabInstance: {fileID: 586382985}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &586382987 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8360406271721958732, guid: b70404fd90d408bcfba892614a948a2e, type: 3}
-  m_PrefabInstance: {fileID: 586382985}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!114 &586382988 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7902484571342057133, guid: b70404fd90d408bcfba892614a948a2e, type: 3}
-  m_PrefabInstance: {fileID: 586382985}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &1119052118
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1045,6 +1023,10 @@ PrefabInstance:
     - target: {fileID: 8712552070673587022, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
       propertyPath: m_Name
       value: Enemy Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752853019071125688, guid: e4da7c30c9d725409a94a9298d7d7272, type: 3}
+      propertyPath: _waves.Array.size
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2942,8 +2924,8 @@ MonoBehaviour:
   _enemyManager: {fileID: 1680021235}
   _gameOverPanel: {fileID: 6921138035587822869}
   _winPanel: {fileID: 433062754369077671}
-  _waveText: {fileID: 586382988}
-  _enemyText: {fileID: 586382987}
+  _waveText: {fileID: 0}
+  _enemyText: {fileID: 0}
 --- !u!224 &8759376627383667888
 RectTransform:
   m_ObjectHideFlags: 0
