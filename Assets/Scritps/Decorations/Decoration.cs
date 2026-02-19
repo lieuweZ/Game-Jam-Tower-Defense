@@ -61,7 +61,7 @@ public static class Decoration
         // Voeg SpriteRenderer toe en stel sprite in
         SpriteRenderer renderer = decorationObj.AddComponent<SpriteRenderer>();
         renderer.sprite = decoration.sprite;
-        renderer.sortingOrder = 1; // Zorg dat decoraties boven tiles maar onder torens worden getekend
+        renderer.sortingOrder = 0; // Zelfde als tiles, zodat enemies (met hoge renderQueue) erboven renderen
     }
     
     /// <summary>
