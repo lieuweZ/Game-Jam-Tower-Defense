@@ -6,8 +6,12 @@ public class CurrencyManager : MonoBehaviour
     public static CurrencyManager Instance { get; private set; }
 
     [SerializeField] private int startingCoins = 100;
+    [SerializeField] private AudioClip coinSound;
 
     private int currentCoins;
+
+    private AudioSource _audioSource;
+
     public event Action<int> OnCurrencyChanged;
 
     public int CurrentCoins => currentCoins;
@@ -22,6 +26,10 @@ public class CurrencyManager : MonoBehaviour
 
         Instance = this;
         currentCoins = startingCoins;
+
+        _audioSource = GetComponent<AudioSource>();
+        _audioSource.clip = coinSound;
+        _audioSource.playOnAwake = false;
     }
 
     public bool SpendCoins(int amount)
@@ -33,6 +41,7 @@ public class CurrencyManager : MonoBehaviour
 
         currentCoins -= amount;
         OnCurrencyChanged?.Invoke(currentCoins);
+        _audioSource.Play();
         return true;
     }
 
